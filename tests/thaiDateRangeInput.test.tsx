@@ -59,18 +59,24 @@ describe("ThaiDateRangeInput", () => {
   });
 
   it("with time: keeps a 24-hour start and end time", () => {
-    const onChange = vi.fn();
-    render(<Harness withTime initial={{ start: "", end: "" }} onChange={onChange} />);
-    fireEvent.click(screen.getByRole("button", { name: "ช่วง" }));
-    fireEvent.click(day("10 พฤศจิกายน 2569"));
-    expect(onChange).toHaveBeenLastCalledWith({ start: "2026-11-10T00:00", end: "" });
-    fireEvent.click(day("12 พฤศจิกายน 2569"));
-    expect(onChange).toHaveBeenLastCalledWith({ start: "2026-11-10T00:00", end: "2026-11-12T23:59" });
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date(2026, 10, 1));
+    try {
+      const onChange = vi.fn();
+      render(<Harness withTime initial={{ start: "", end: "" }} onChange={onChange} />);
+      fireEvent.click(screen.getByRole("button", { name: "ช่วง" }));
+      fireEvent.click(day("10 พฤศจิกายน 2569"));
+      expect(onChange).toHaveBeenLastCalledWith({ start: "2026-11-10T00:00", end: "" });
+      fireEvent.click(day("12 พฤศจิกายน 2569"));
+      expect(onChange).toHaveBeenLastCalledWith({ start: "2026-11-10T00:00", end: "2026-11-12T23:59" });
 
-    fireEvent.change(screen.getByLabelText("เวลาเริ่ม ชั่วโมง"), { target: { value: "20" } });
-    expect(onChange).toHaveBeenLastCalledWith({ start: "2026-11-10T20:00", end: "2026-11-12T23:59" });
-    expect(screen.queryByText(/AM|PM/)).toBeNull();
-    expect(screen.getByRole("button", { name: "ช่วง" })).toHaveTextContent("10/11/2569 20:00 – 12/11/2569 23:59");
+      fireEvent.change(screen.getByLabelText("เวลาเริ่ม ชั่วโมง"), { target: { value: "20" } });
+      expect(onChange).toHaveBeenLastCalledWith({ start: "2026-11-10T20:00", end: "2026-11-12T23:59" });
+      expect(screen.queryByText(/AM|PM/)).toBeNull();
+      expect(screen.getByRole("button", { name: "ช่วง" })).toHaveTextContent("10/11/2569 20:00 – 12/11/2569 23:59");
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it("optional: either side can be left open", () => {

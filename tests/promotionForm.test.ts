@@ -76,7 +76,10 @@ describe("promotionFormSchema", () => {
     expect(messages(form({ title: "x", ctaType: "reward", ctaTarget: "  " }))).toMatchObject({
       ctaTarget: expect.any(String),
     });
-    expect(messages(form({ title: "x", ctaType: "coupon", ctaTarget: "c-1" }))).not.toHaveProperty(
+    expect(messages(form({ title: "x", ctaType: "coupon", ctaTarget: "c-1" }))).toMatchObject({
+      ctaTarget: expect.any(String),
+    });
+    expect(messages(form({ title: "x", ctaType: "coupon", ctaTarget: "12" }))).not.toHaveProperty(
       "ctaTarget",
     );
     // A none CTA ignores whatever target was left behind.

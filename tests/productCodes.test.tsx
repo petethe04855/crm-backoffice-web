@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { render as rtlRender, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { CreateBatchView } from "@/features/product-codes/components/CreateBatchView";
 import { ProductCodeBatchesView } from "@/features/product-codes/components/ProductCodeBatchesView";
 import { productCodesApi } from "@/features/product-codes/api/productCodesApi";
 import { batchFormSchema, EMPTY_BATCH_FORM } from "@/features/product-codes/schemas/batchForm";
@@ -18,6 +19,7 @@ vi.mock("@/features/rewards/hooks/useRewards", () => ({
     isError: false,
   }),
 }));
+vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn() }) }));
 vi.mock("@/lib/download", () => ({ saveBlob: vi.fn() }));
 
 function render(ui: React.ReactElement) {
@@ -90,9 +92,9 @@ describe("ProductCodeBatchesView", () => {
   it("creates a draft batch from the ERP SKU dropdown", async () => {
     signIn(["product_codes.manage"]);
     vi.mocked(productCodesApi.create).mockResolvedValue(draft);
-    render(<ProductCodeBatchesView />);
+    render(<CreateBatchView />);
 
-    await userEvent.selectOptions(await screen.findByLabelText("สินค้าจาก ERP"), "101");
+    await userEvent.selectOptions(await screen.findByLabelText("สินค้า"), "101");
     await userEvent.type(screen.getByLabelText("เลขล็อตสินค้า"), "LOT-A");
     await userEvent.click(screen.getByRole("button", { name: "สร้างล็อต (ร่าง)" }));
 

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { NAV_ITEMS, activeNavHref } from "@/components/layout/nav";
+import { activeNavHref } from "@/components/layout/nav";
 
-const hrefs = NAV_ITEMS.map((i) => i.href);
+const hrefs = ["/members", "/coupons", "/coupons/redeem"];
 
 describe("activeNavHref", () => {
   it("lights up only the most specific menu item", () => {

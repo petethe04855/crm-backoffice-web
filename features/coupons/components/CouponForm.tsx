@@ -31,15 +31,15 @@ function Field({ id, label, error, hint, children }: { id: string; label: string
     <div className="space-y-1.5">
       <Label htmlFor={id}>{label}</Label>
       {children}
-      {hint && !error && <p className="text-xs text-neutral-500">{hint}</p>}
-      {error && <p className="text-xs text-red-600">{error}</p>}
+      {hint && !error && <p className="text-xs text-muted-foreground">{hint}</p>}
+      {error && <p className="text-xs text-destructive">{error}</p>}
     </div>
   );
 }
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section className="space-y-4 rounded-xl border border-neutral-200 bg-white p-5 shadow-sm">
+    <section className="space-y-4 rounded-xl border border-border bg-card p-5 shadow-sm">
       <h2 className="text-sm font-semibold">{title}</h2>
       {children}
     </section>
@@ -58,25 +58,25 @@ export function CouponCardPreview({ v }: { v: CouponFormValues }) {
       : `ใช้ได้ ${v.validDays || "—"} วันหลังแลก`;
   const cost = Number(v.pointsCost) || 0;
   return (
-    <div className="w-full max-w-[375px] overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-sm">
+    <div className="w-full max-w-[375px] overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
       {v.imageUrl ? (
         // eslint-disable-next-line @next/next/no-img-element -- uploaded files live on the API host
         <img src={mediaUrl(v.imageUrl)} alt="" className="h-32 w-full object-cover" />
       ) : (
-        <div className="flex h-32 items-center justify-center bg-neutral-100 text-neutral-400">
+        <div className="flex h-32 items-center justify-center bg-secondary text-muted-foreground">
           <Ticket className="h-8 w-8" aria-hidden="true" />
         </div>
       )}
       <div className="space-y-1 p-4">
-        <p className="text-base font-semibold text-neutral-900">{v.name || "ชื่อคูปอง"}</p>
-        <p className="text-sm text-neutral-700">
+        <p className="text-base font-semibold text-foreground">{v.name || "ชื่อคูปอง"}</p>
+        <p className="text-sm text-foreground/80">
           {describeBenefit({ benefitType: v.benefitType, benefitValue: value, maxDiscount: max, minSpend: Number(v.minSpend) || 0 })}
         </p>
-        <p className="text-xs text-neutral-500">
+        <p className="text-xs text-muted-foreground">
           {expiry} · ใช้ที่{CHANNEL_LABEL[v.channel]}
         </p>
         <div className="pt-2">
-          <span className="inline-block rounded-full bg-neutral-900 px-3 py-1 text-xs font-medium text-white">
+          <span className="inline-block rounded-full bg-primary px-3 py-1 text-xs font-medium text-primary-foreground">
             {cost > 0 ? `แลก ${cost.toLocaleString("th-TH")} แต้ม` : "รับฟรี"}
           </span>
         </div>
@@ -145,7 +145,7 @@ export function CouponForm({ coupon, canManage, extraActions }: { coupon?: Coupo
         </Section>
 
         <Section title="สิทธิประโยชน์">
-          {frozen && <p className="text-xs text-amber-700">มีสมาชิกแลกแล้ว แก้สิทธิ์ ช่องทาง และรหัสไม่ได้ (แก้แต้มและวันหมดอายุได้ มีผลกับการแลกครั้งถัดไป)</p>}
+          {frozen && <p className="text-xs text-warning-foreground">มีสมาชิกแลกแล้ว แก้สิทธิ์ ช่องทาง และรหัสไม่ได้ (แก้แต้มและวันหมดอายุได้ มีผลกับการแลกครั้งถัดไป)</p>}
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
             <Field id="cp-benefit" label="ประเภท">
               <Select id="cp-benefit" value={values.benefitType} disabled={frozen} onChange={(e) => set("benefitType", e.target.value as CouponFormValues["benefitType"])}>
@@ -272,14 +272,14 @@ export function CouponForm({ coupon, canManage, extraActions }: { coupon?: Coupo
             )}
           </div>
           {values.codeType === "shared" && (
-            <p className="text-xs text-amber-700">รหัสร้านร่วม: CRM ตรวจไม่ได้ว่าใช้จริงหรือไม่ ใช้สำหรับแจกรหัส Shopee/TikTok เท่านั้น</p>
+            <p className="text-xs text-warning-foreground">รหัสร้านร่วม: CRM ตรวจไม่ได้ว่าใช้จริงหรือไม่ ใช้สำหรับแจกรหัส Shopee/TikTok เท่านั้น</p>
           )}
         </Section>
       </fieldset>
 
       <aside className="space-y-4">
         <div className="space-y-2">
-          <p className="text-xs text-neutral-500">ตัวอย่างที่ลูกค้าเห็นใน LINE</p>
+          <p className="text-xs text-muted-foreground">ตัวอย่างที่ลูกค้าเห็นใน LINE</p>
           <CouponCardPreview v={values} />
         </div>
         <LineVisibilityPanel value={coupon?.lineVisibility} />
@@ -294,11 +294,11 @@ export function CouponForm({ coupon, canManage, extraActions }: { coupon?: Coupo
               {save.isPending ? "กำลังบันทึก…" : coupon ? "บันทึกการแก้ไข" : "บันทึกเป็นฉบับร่าง"}
             </Button>
             {saveError && (
-              <p role="alert" className="text-sm text-red-600">
+              <p role="alert" className="text-sm text-destructive">
                 {saveError.message}
               </p>
             )}
-            {saved && !saveError && <p className="text-sm text-green-700">บันทึกแล้ว</p>}
+            {saved && !saveError && <p className="text-sm text-success-foreground">บันทึกแล้ว</p>}
           </div>
         )}
         {extraActions}

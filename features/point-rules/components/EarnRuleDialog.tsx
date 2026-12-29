@@ -21,7 +21,7 @@ import { ThaiDateRangeInput } from "@/components/form/ThaiDateRangeInput";
 
 function FieldError({ message }: { message?: string }) {
   if (!message) return null;
-  return <p className="text-xs text-red-600">{message}</p>;
+  return <p className="text-xs text-destructive">{message}</p>;
 }
 
 /** Create or edit one earn rule. Fields change with the rule type. */
@@ -186,7 +186,7 @@ export function EarnRuleDialog({ rule, open, onClose }: { rule: EarnRule | null;
         </div>
 
         {save.error && (
-          <p role="alert" className="text-sm text-red-600">
+          <p role="alert" className="text-sm text-destructive">
             {save.error.message}
           </p>
         )}

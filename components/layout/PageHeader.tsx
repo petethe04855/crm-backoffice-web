@@ -10,11 +10,11 @@ export function PageHeader({
   actions?: ReactNode;
 }) {
   return (
-    <header className="flex flex-col sm:flex-row sm:items-end justify-between gap-5 border-b border-neutral-200 pb-6 mb-6">
+    <header className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-border pb-5 mb-6">
       <div>
-        <p className="text-[10px] tracking-[0.24em] uppercase text-neutral-500 mb-3">Chawy · CRM backoffice</p>
-        <h1 className="text-3xl font-semibold tracking-tight">{title}</h1>
-        {description && <p className="text-sm text-neutral-500 mt-2 max-w-2xl">{description}</p>}
+        <p className="mb-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-primary">Chawy · CRM backoffice</p>
+        <h1 className="text-2xl font-bold leading-snug sm:text-[28px]">{title}</h1>
+        {description && <p className="text-sm text-muted-foreground mt-1 max-w-2xl">{description}</p>}
       </div>
       {actions}
     </header>

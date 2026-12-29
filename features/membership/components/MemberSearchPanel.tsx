@@ -1,13 +1,18 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { SEARCH_FORM_FULL_ROW, SEARCH_FORM_GRID, SEARCH_FORM_SUBMIT, SearchPanel } from "@/components/common/SearchPanel";
+import { Search } from "lucide-react";
+import { SearchPanel } from "@/components/common/SearchPanel";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
 import { EMPTY_MEMBER_FILTERS, MEMBER_STATUS_LABEL, type MemberFilters, type Tier } from "../types/member";
 import { ThaiDateRangeInput } from "@/components/form/ThaiDateRangeInput";
+
+/** Two even rows of four on desktop; the submit button takes the last cell. */
+const FORM_GRID = "grid grid-cols-1 items-end gap-3.5 sm:grid-cols-2 xl:grid-cols-4";
+const FULL_ROW = "order-last col-span-full";
 
 type Draft = Pick<
   MemberFilters,
@@ -84,7 +89,7 @@ export function MemberSearchPanel({
 
   return (
     <SearchPanel onReset={reset} activeFilterCount={countActiveFilters(toDraft(filters))}>
-      <form onSubmit={submit} className={SEARCH_FORM_GRID}>
+      <form onSubmit={submit} className={FORM_GRID}>
         <div className="space-y-1.5">
           <Label htmlFor="m-search">ค้นหา</Label>
           <Input
@@ -131,31 +136,29 @@ export function MemberSearchPanel({
           />
         </div>
         {dateError && (
-          <p role="alert" className={`${SEARCH_FORM_FULL_ROW} text-xs text-red-600`}>
+          <p role="alert" className={`${FULL_ROW} text-xs text-destructive`}>
             {dateError}
           </p>
         )}
-        <div className="grid grid-cols-2 gap-2">
-          <div className="space-y-1.5">
-            <Label htmlFor="m-min-points">แต้มตั้งแต่</Label>
-            <Input
-              id="m-min-points"
-              inputMode="numeric"
-              value={draft.minPoints}
-              onChange={(e) => set("minPoints", e.target.value)}
-              placeholder="0"
-            />
-          </div>
-          <div className="space-y-1.5">
-            <Label htmlFor="m-max-points">แต้มถึง</Label>
-            <Input
-              id="m-max-points"
-              inputMode="numeric"
-              value={draft.maxPoints}
-              onChange={(e) => set("maxPoints", e.target.value)}
-              placeholder="ไม่จำกัด"
-            />
-          </div>
+        <div className="space-y-1.5">
+          <Label htmlFor="m-min-points">แต้มตั้งแต่</Label>
+          <Input
+            id="m-min-points"
+            inputMode="numeric"
+            value={draft.minPoints}
+            onChange={(e) => set("minPoints", e.target.value)}
+            placeholder="0"
+          />
+        </div>
+        <div className="space-y-1.5">
+          <Label htmlFor="m-max-points">แต้มถึง</Label>
+          <Input
+            id="m-max-points"
+            inputMode="numeric"
+            value={draft.maxPoints}
+            onChange={(e) => set("maxPoints", e.target.value)}
+            placeholder="ไม่จำกัด"
+          />
         </div>
         <div className="space-y-1.5">
           <Label htmlFor="m-inactive">ไม่ได้ใช้งานเกิน (วัน)</Label>
@@ -168,11 +171,12 @@ export function MemberSearchPanel({
           />
         </div>
         {manageError && (
-          <p role="alert" className={`${SEARCH_FORM_FULL_ROW} text-xs text-red-600`}>
+          <p role="alert" className={`${FULL_ROW} text-xs text-destructive`}>
             {manageError}
           </p>
         )}
-        <Button type="submit" className={SEARCH_FORM_SUBMIT} disabled={Boolean(dateError || manageError)}>
+        <Button type="submit" className="w-full" disabled={Boolean(dateError || manageError)}>
+          <Search className="mr-1.5 h-4 w-4" aria-hidden="true" />
           ค้นหา
         </Button>
       </form>

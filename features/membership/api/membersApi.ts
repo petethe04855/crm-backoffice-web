@@ -79,10 +79,6 @@ export const membersApi = {
     return data.data;
   },
 
-  async unlinkLine(id: number): Promise<void> {
-    await crmClient.delete(`/members/${id}/line`);
-  },
-
   async tags(id: number): Promise<MemberTag[]> {
     const { data } = await crmClient.get<ApiResponse<MemberTag[]>>(`/members/${id}/tags`);
     return data.data;

@@ -45,11 +45,11 @@ const columns: Column<ProductCodeBatch>[] = [
       <div>
         <Link
           href={`/product-codes/${b.id}`}
-          className="font-mono font-medium text-neutral-900 hover:underline"
+          className="font-mono font-medium text-primary-soft-foreground hover:underline"
         >
           {b.batchNo}
         </Link>
-        <p className="text-xs text-neutral-500">
+        <p className="text-xs text-muted-foreground">
           {b.lotNumber ? `ล็อตสินค้า ${b.lotNumber}` : "ยังไม่ระบุล็อตสินค้า"}
         </p>
       </div>
@@ -60,8 +60,8 @@ const columns: Column<ProductCodeBatch>[] = [
     label: "สินค้า",
     render: (b) => (
       <div>
-        <p className="font-medium text-neutral-900">{b.skuName}</p>
-        <p className="font-mono text-xs text-neutral-500">{b.skuCode}</p>
+        <p className="font-medium text-foreground">{b.skuName}</p>
+        <p className="font-mono text-xs text-muted-foreground">{b.skuCode}</p>
       </div>
     ),
   },
@@ -72,7 +72,7 @@ const columns: Column<ProductCodeBatch>[] = [
     render: (b) => (
       <span>
         {num.format(b.quantity)}
-        <span className="font-normal text-neutral-500">
+        <span className="font-normal text-muted-foreground">
           {" "}
           / {num.format(b.stats.used)}
         </span>
@@ -185,7 +185,7 @@ export function ProductCodeBatchesView() {
                 <Label htmlFor="pc-search">คำค้นหา</Label>
                 <div className="relative">
                   <Search
-                    className="pointer-events-none absolute left-2.5 top-2.5 h-4 w-4 text-neutral-400"
+                    className="pointer-events-none absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground"
                     aria-hidden
                   />
                   <Input
@@ -220,7 +220,6 @@ export function ProductCodeBatchesView() {
               </div>
               <Button
                 type="submit"
-                variant="outline"
                 className={SEARCH_FORM_SUBMIT}
               >
                 ค้นหา
@@ -234,7 +233,7 @@ export function ProductCodeBatchesView() {
               <div className="flex items-center justify-end gap-2">
                 <Label
                   htmlFor="pc-format"
-                  className="whitespace-nowrap text-xs text-neutral-600"
+                  className="whitespace-nowrap text-xs text-foreground/70"
                 >
                   ไฟล์ส่งออก
                 </Label>
@@ -252,7 +251,7 @@ export function ProductCodeBatchesView() {
             {actionError && (
               <p
                 role="alert"
-                className="rounded-lg border border-red-200 bg-red-50 px-4 py-2 text-sm text-red-700"
+                className="rounded-lg border border-danger-foreground/20 bg-danger px-4 py-2 text-sm text-danger-foreground"
               >
                 {actionError.message}
               </p>
@@ -305,7 +304,7 @@ export function ProductCodeBatchesView() {
                     </Button>
                   )}
                   {b.status === "draft" && !canExport && (
-                    <span className="self-center text-xs text-neutral-500">
+                    <span className="self-center text-xs text-muted-foreground">
                       รอ owner ส่งออก
                     </span>
                   )}

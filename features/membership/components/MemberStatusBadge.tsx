@@ -1,9 +1,9 @@
 import { Badge } from "@/components/ui/badge";
 import { MEMBER_STATUS_LABEL, type MemberStatus } from "../types/member";
 
-const VARIANT: Record<MemberStatus, "secondary" | "outline" | "subtle"> = {
-  active: "secondary",
-  suspended: "outline",
+const VARIANT: Record<MemberStatus, "success" | "warning" | "danger" | "info" | "subtle"> = {
+  active: "success",
+  suspended: "warning",
   deleted: "subtle",
 };
 

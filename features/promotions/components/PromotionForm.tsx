@@ -255,12 +255,12 @@ export function PromotionForm({
       />
 
       {!canManage && (
-        <p className="mt-4 rounded-lg border border-neutral-200 bg-neutral-50 px-4 py-2 text-sm text-neutral-600">
+        <p className="mt-4 rounded-lg border border-border bg-secondary/60 px-4 py-2 text-sm text-foreground/70">
           คุณมีสิทธิ์ดูโปรโมชั่นอย่างเดียว จึงแก้ไขไม่ได้
         </p>
       )}
       {archived && (
-        <p className="mt-4 rounded-lg border border-amber-200 bg-amber-50 px-4 py-2 text-sm text-amber-800">
+        <p className="mt-4 rounded-lg border border-warning-foreground/20 bg-warning px-4 py-2 text-sm text-warning-foreground">
           โปรนี้ถูกเก็บถาวรแล้ว แก้ไขหรือเผยแพร่ไม่ได้ — ใช้ “ทำสำเนา”
           เพื่อสร้างร่างใหม่
         </p>
@@ -268,7 +268,7 @@ export function PromotionForm({
       {warnings.length > 0 && (
         <div
           role="status"
-          className="mt-4 rounded-lg border border-amber-200 bg-amber-50 px-4 py-2 text-sm text-amber-800"
+          className="mt-4 rounded-lg border border-warning-foreground/20 bg-warning px-4 py-2 text-sm text-warning-foreground"
         >
           <p className="font-medium">คำเตือน (บันทึกแล้ว แต่ควรตรวจสอบ)</p>
           <ul className="mt-1 list-disc space-y-0.5 pl-5">
@@ -281,16 +281,16 @@ export function PromotionForm({
       {serverError && (
         <p
           role="alert"
-          className="mt-4 rounded-lg border border-red-200 bg-red-50 px-4 py-2 text-sm text-red-700"
+          className="mt-4 rounded-lg border border-danger-foreground/20 bg-danger px-4 py-2 text-sm text-danger-foreground"
         >
           {serverError}
         </p>
       )}
 
-      <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_375px] lg:items-start">
+      <div className="mt-6 grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,1fr)_375px] lg:items-start">
         <div className="space-y-6">
           {canManage && !archived && (
-            <section className="flex flex-wrap items-center gap-2 rounded-xl border border-neutral-200 bg-white p-5 shadow-sm">
+            <section className="flex flex-wrap items-center gap-2 rounded-xl border border-border bg-card p-5 shadow-sm">
               <Button type="button" onClick={handleSave} disabled={busy}>
                 {create.isPending || update.isPending ? (
                   <Loader2
@@ -327,7 +327,7 @@ export function PromotionForm({
               {canDelete && (
                 <Button
                   type="button"
-                  variant="destructive"
+                  variant="destructive-outline"
                   onClick={handleDelete}
                   disabled={busy}
                   className="ml-auto"
@@ -338,7 +338,7 @@ export function PromotionForm({
               )}
             </section>
           )}
-          <section className="space-y-4 rounded-xl border border-neutral-200 bg-white p-5 shadow-sm">
+          <section className="space-y-4 rounded-xl border border-border bg-card p-5 shadow-sm">
             <h2 className="text-sm font-semibold">ข้อมูลโปรโมชั่น</h2>
 
             <div className="space-y-1.5">
@@ -386,7 +386,7 @@ export function PromotionForm({
             />
           </section>
 
-          <section className="space-y-4 rounded-xl border border-neutral-200 bg-white p-5 shadow-sm">
+          <section className="space-y-4 rounded-xl border border-border bg-card p-5 shadow-sm">
             <h2 className="text-sm font-semibold">ช่วงเวลาที่แสดง</h2>
 
             <DateRangeField
@@ -407,7 +407,7 @@ export function PromotionForm({
             </p>
           </section>
 
-          <section className="space-y-4 rounded-xl border border-neutral-200 bg-white p-5 shadow-sm">
+          <section className="space-y-4 rounded-xl border border-border bg-card p-5 shadow-sm">
             <h2 className="text-sm font-semibold">ปุ่มนำทาง (CTA)</h2>
 
             <div className="grid gap-4 sm:grid-cols-2">
@@ -463,7 +463,7 @@ export function PromotionForm({
             </div>
           </section>
 
-          {/* <section className="space-y-4 rounded-xl border border-neutral-200 bg-white p-5 shadow-sm">
+          {/* <section className="space-y-4 rounded-xl border border-border bg-card p-5 shadow-sm">
             <h2 className="text-sm font-semibold">กลุ่มเป้าหมาย</h2>
             <p className="text-xs text-muted-foreground">
               ไม่เลือกอะไรเลย = สมาชิกทุกคนเห็น · เลือกหลายเงื่อนไข =
@@ -477,7 +477,7 @@ export function PromotionForm({
                   กำลังโหลดระดับสมาชิก…
                 </p>
               ) : tiers.isError ? (
-                <p className="text-xs text-red-600">โหลดระดับสมาชิกไม่สำเร็จ</p>
+                <p className="text-xs text-destructive">โหลดระดับสมาชิกไม่สำเร็จ</p>
               ) : (
                 <div className="flex flex-wrap gap-3">
                   {(tiers.data ?? []).map((tier) => {
@@ -489,7 +489,7 @@ export function PromotionForm({
                           "inline-flex cursor-pointer items-center gap-2 rounded-md border px-3 py-1.5 text-sm",
                           checked
                             ? "border-primary bg-primary/5"
-                            : "border-neutral-200",
+                            : "border-border",
                           readOnly && "cursor-not-allowed opacity-60",
                         )}
                       >
@@ -534,7 +534,7 @@ export function PromotionForm({
           </section> */}
 
           {/* {archived && canManage && (
-            <section className="flex flex-wrap gap-2 rounded-xl border border-neutral-200 bg-white p-5 shadow-sm">
+            <section className="flex flex-wrap gap-2 rounded-xl border border-border bg-card p-5 shadow-sm">
               <Button
                 type="button"
                 variant="outline"

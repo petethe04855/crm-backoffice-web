@@ -20,11 +20,11 @@ import { ThaiDateInput } from "@/components/form/ThaiDateInput";
 
 /** Bar colours by computed status, so overlaps are readable at a glance. */
 const BAR_CLASS: Record<PromotionDisplayStatus, string> = {
-  draft: "bg-amber-400",
-  scheduled: "bg-sky-500",
-  live: "bg-emerald-500",
-  expired: "bg-neutral-400",
-  archived: "bg-neutral-300",
+  draft: "bg-input",
+  scheduled: "bg-primary",
+  live: "bg-success-foreground",
+  expired: "bg-muted-foreground/60",
+  archived: "bg-border",
 };
 
 /**
@@ -58,7 +58,7 @@ export function PromotionCalendar() {
         }
       />
 
-      <section className="mt-6 rounded-xl border border-neutral-200 bg-white p-4 shadow-sm">
+      <section className="mt-6 rounded-xl border border-border bg-card p-4 shadow-sm">
         <div className="mb-4 flex flex-wrap items-center gap-2">
           <Button
             type="button"
@@ -107,16 +107,16 @@ export function PromotionCalendar() {
           <div className="overflow-x-auto">
             <div className="min-w-[720px]">
               <div
-                className="grid border-b border-neutral-200 bg-neutral-50"
+                className="grid border-b border-border bg-secondary/60"
                 style={{ gridTemplateColumns }}
               >
-                <div className="px-3 py-2 text-xs font-medium text-neutral-600">โปรโมชั่น</div>
+                <div className="px-3 py-2 text-xs font-medium text-foreground/70">โปรโมชั่น</div>
                 {dayList.map((day) => (
                   <div
                     key={day}
                     className={cn(
-                      "py-2 text-center text-[11px] text-neutral-500",
-                      isWeekend(day) && "bg-neutral-100",
+                      "py-2 text-center text-[11px] text-muted-foreground",
+                      isWeekend(day) && "bg-secondary",
                     )}
                   >
                     {day}
@@ -129,13 +129,13 @@ export function PromotionCalendar() {
                 return (
                   <div
                     key={promotion.id}
-                    className="grid items-center border-b border-neutral-100 last:border-0 hover:bg-neutral-50/60"
+                    className="grid items-center border-b border-border last:border-0 hover:bg-secondary/60"
                     style={{ gridTemplateColumns }}
                   >
                     <div className="min-w-0 px-3 py-2">
                       <Link
                         href={`/promotions/${promotion.id}`}
-                        className="line-clamp-1 text-sm font-medium text-neutral-900 hover:underline"
+                        className="line-clamp-1 text-sm font-medium text-foreground hover:underline"
                         title={promotion.title}
                       >
                         {promotion.title}
@@ -152,7 +152,7 @@ export function PromotionCalendar() {
                           key={day}
                           className={cn(
                             "h-8 px-px py-2",
-                            isWeekend(day) && "bg-neutral-50",
+                            isWeekend(day) && "bg-secondary/60",
                           )}
                           title={
                             inRange

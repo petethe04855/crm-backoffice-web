@@ -103,7 +103,7 @@ export const Pagination: React.FC<PaginationProps> = ({
             <select
               value={limit}
               onChange={(e) => onLimitChange(Number(e.target.value))}
-              className="h-8 rounded-md border border-neutral-300 bg-white px-2 text-xs text-neutral-800 shadow-sm focus:outline-none focus:ring-1 focus:ring-primary dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-100"
+              className="h-8 rounded-md border border-input bg-card px-2 text-xs text-foreground shadow-sm focus:outline-none focus:ring-1 focus:ring-primary"
             >
               {limitOptions.map((opt) => (
                 <option key={opt} value={opt}>
@@ -209,7 +209,7 @@ export const Pagination: React.FC<PaginationProps> = ({
         {showQuickJump && totalPages > 1 && (
           <form
             onSubmit={handleJump}
-            className="flex items-center space-x-1 ml-2 pl-2 border-l border-neutral-200 dark:border-neutral-800"
+            className="flex items-center space-x-1 ml-2 pl-2 border-l border-border"
           >
             <span className="text-muted-foreground">ไปหน้า</span>
             <input
@@ -219,7 +219,7 @@ export const Pagination: React.FC<PaginationProps> = ({
               value={jumpPage}
               onChange={(e) => setJumpPage(e.target.value)}
               placeholder={String(currentPage)}
-              className="h-8 w-12 rounded-md border border-neutral-300 bg-white px-1.5 text-center text-xs text-neutral-800 shadow-sm focus:outline-none focus:ring-1 focus:ring-primary dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-100"
+              className="h-8 w-12 rounded-md border border-input bg-card px-1.5 text-center text-xs text-foreground shadow-sm focus:outline-none focus:ring-1 focus:ring-primary"
             />
             <Button
               type="submit"

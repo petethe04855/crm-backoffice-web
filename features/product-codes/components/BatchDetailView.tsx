@@ -150,7 +150,7 @@ export function BatchDetailView({ id }: { id: number }) {
             )}
             {batch.status !== "void" && (
               <Button
-                variant="destructive"
+                variant="destructive-outline"
                 disabled={voidBatch.isPending}
                 onClick={onVoid}
               >
@@ -167,18 +167,18 @@ export function BatchDetailView({ id }: { id: number }) {
           {BATCH_STATUS_LABEL[batch.status]}
         </Badge>
         {batch.isTest && <Badge variant="outline">ล็อตทดสอบ</Badge>}
-        <span className="text-neutral-500">
+        <span className="text-muted-foreground">
           ใช้แล้ว {num.format(batch.stats.used)} / {num.format(batch.quantity)} รหัส
         </span>
         {batch.voidReason && (
-          <span className="text-red-600">· เหตุผลยกเลิก: {batch.voidReason}</span>
+          <span className="text-destructive">· เหตุผลยกเลิก: {batch.voidReason}</span>
         )}
       </div>
 
       {actionError && (
         <p
           role="alert"
-          className="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-2 text-sm text-red-700"
+          className="mb-4 rounded-lg border border-danger-foreground/20 bg-danger px-4 py-2 text-sm text-danger-foreground"
         >
           {actionError.message}
         </p>
@@ -187,7 +187,7 @@ export function BatchDetailView({ id }: { id: number }) {
       <div
         role="tablist"
         aria-label="รายละเอียดล็อตรหัส"
-        className="mb-5 flex gap-1 overflow-x-auto border-b border-neutral-200"
+        className="mb-5 flex gap-1 overflow-x-auto border-b border-border"
       >
         <button
           type="button"
@@ -197,8 +197,8 @@ export function BatchDetailView({ id }: { id: number }) {
           className={cn(
             "whitespace-nowrap border-b-2 px-4 py-2 text-sm transition-colors",
             tab === "details"
-              ? "border-neutral-900 font-medium text-neutral-900"
-              : "border-transparent text-neutral-500 hover:text-neutral-800",
+              ? "border-primary font-medium text-primary-soft-foreground"
+              : "border-transparent text-muted-foreground hover:text-foreground",
           )}
         >
           {isDraft ? "แก้ไขข้อมูลล็อต" : "ข้อมูลล็อต"}
@@ -211,8 +211,8 @@ export function BatchDetailView({ id }: { id: number }) {
           className={cn(
             "inline-flex items-center gap-1.5 whitespace-nowrap border-b-2 px-4 py-2 text-sm transition-colors",
             tab === "excel"
-              ? "border-neutral-900 font-medium text-neutral-900"
-              : "border-transparent text-neutral-500 hover:text-neutral-800",
+              ? "border-primary font-medium text-primary-soft-foreground"
+              : "border-transparent text-muted-foreground hover:text-foreground",
           )}
         >
           <FileSpreadsheet className="h-4 w-4" aria-hidden />
@@ -222,10 +222,10 @@ export function BatchDetailView({ id }: { id: number }) {
 
       <div role="tabpanel">
         {tab === "details" ? (
-          <section className="max-w-3xl space-y-4 rounded-xl border border-neutral-200 bg-white p-6 shadow-sm">
+          <section className="max-w-3xl space-y-4 rounded-xl border border-border bg-card p-6 shadow-sm">
             {!isDraft && (
-              <div className="flex items-start gap-2 rounded-lg border border-neutral-200 bg-neutral-50 px-3.5 py-2.5 text-xs text-neutral-600">
-                <Info className="mt-0.5 h-4 w-4 shrink-0 text-neutral-500" aria-hidden />
+              <div className="flex items-start gap-2 rounded-lg border border-border bg-secondary/60 px-3.5 py-2.5 text-xs text-foreground/70">
+                <Info className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" aria-hidden />
                 <p>
                   ล็อตนี้อยู่ในสถานะ <strong>{BATCH_STATUS_LABEL[batch.status]}</strong>{" "}
                   จึงไม่สามารถแก้ไขข้อมูลได้ (แก้ไขได้เฉพาะล็อตสถานะ “ร่าง” ก่อนส่งออกไฟล์)
@@ -235,7 +235,7 @@ export function BatchDetailView({ id }: { id: number }) {
             {saved && (
               <p
                 role="status"
-                className="rounded-lg border border-emerald-200 bg-emerald-50 px-3.5 py-2 text-xs text-emerald-700"
+                className="rounded-lg border border-success-foreground/20 bg-success px-3.5 py-2 text-xs text-success-foreground"
               >
                 บันทึกการแก้ไขล็อต {batch.batchNo} เรียบร้อยแล้ว
               </p>
@@ -292,12 +292,12 @@ function ExcelPreviewTab({
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-neutral-200 bg-white px-5 py-3.5 shadow-sm">
-        <div className="text-xs text-neutral-600">
-          <p className="font-medium text-neutral-900">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-card px-5 py-3.5 shadow-sm">
+        <div className="text-xs text-foreground/70">
+          <p className="font-medium text-foreground">
             ข้อมูลรหัสสินค้าในล็อต {batch.batchNo}
           </p>
-          <p className="mt-0.5 text-neutral-500">
+          <p className="mt-0.5 text-muted-foreground">
             {isDraft
               ? `แสดงตัวอย่าง ${num.format(previewCount)} แถวแรกจากทั้งหมด ${num.format(batch.quantity)} แถว (รหัสจริงจะถูกสุ่มสร้างตอนกดส่งออก)`
               : `แสดง ${num.format(previewCount)} แถวแรกจากทั้งหมด ${num.format(batch.quantity)} แถว (ระบบไม่เก็บรหัสเต็มไว้หลังส่งออก — ใช้แล้ว ${num.format(batch.stats.used)} รหัส)`}
@@ -305,7 +305,7 @@ function ExcelPreviewTab({
         </div>
         {isDraft && canExport && (
           <div className="flex items-center gap-2">
-            <Label htmlFor="pc-detail-format" className="text-xs text-neutral-600">
+            <Label htmlFor="pc-detail-format" className="text-xs text-foreground/70">
               รูปแบบไฟล์
             </Label>
             <Select
@@ -325,25 +325,25 @@ function ExcelPreviewTab({
         )}
       </div>
 
-      <section className="overflow-hidden rounded-xl border border-neutral-200 bg-white shadow-sm">
-        <div className="flex items-center justify-between border-b border-neutral-100 px-5 py-3.5">
-          <span className="text-sm font-semibold text-neutral-800">
+      <section className="overflow-hidden rounded-xl border border-border bg-card shadow-sm">
+        <div className="flex items-center justify-between border-b border-border px-5 py-3.5">
+          <span className="text-sm font-semibold text-foreground">
             รายการรหัสในล็อต
           </span>
-          <span className="text-xs text-neutral-500">
+          <span className="text-xs text-muted-foreground">
             {num.format(batch.quantity)} รายการ
           </span>
         </div>
 
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
-            <thead className="border-b border-neutral-200/80 bg-neutral-50/80">
+            <thead className="border-b border-border bg-secondary">
               <tr>
                 {EXCEL_HEADERS.map((h) => (
                   <th
                     key={h.col}
                     className={cn(
-                      "whitespace-nowrap px-5 py-3 text-xs font-semibold text-neutral-600",
+                      "whitespace-nowrap px-5 py-3 text-xs font-semibold text-foreground/70",
                       h.col === "A" || h.col === "G" ? "text-right" : "text-left",
                     )}
                   >
@@ -352,31 +352,31 @@ function ExcelPreviewTab({
                 ))}
               </tr>
             </thead>
-            <tbody className="divide-y divide-neutral-100">
+            <tbody className="divide-y divide-border">
               {Array.from({ length: previewCount }, (_, i) => (
-                <tr key={i} className="transition-colors hover:bg-neutral-50/70">
-                  <td className="whitespace-nowrap px-5 py-3.5 text-right tabular-nums text-neutral-500">
+                <tr key={i} className="transition-colors hover:bg-secondary/60">
+                  <td className="whitespace-nowrap px-5 py-3.5 text-right tabular-nums text-muted-foreground">
                     {i + 1}
                   </td>
-                  <td className="whitespace-nowrap px-5 py-3.5 font-mono text-neutral-500">
+                  <td className="whitespace-nowrap px-5 py-3.5 font-mono text-muted-foreground">
                     {sampleCode}
                   </td>
-                  <td className="whitespace-nowrap px-5 py-3.5 font-mono text-neutral-800">
+                  <td className="whitespace-nowrap px-5 py-3.5 font-mono text-foreground">
                     {batch.batchNo}
                   </td>
-                  <td className="whitespace-nowrap px-5 py-3.5 font-mono text-neutral-700">
+                  <td className="whitespace-nowrap px-5 py-3.5 font-mono text-foreground/80">
                     {batch.skuCode}
                   </td>
-                  <td className="min-w-44 px-5 py-3.5 text-neutral-900">
+                  <td className="min-w-44 px-5 py-3.5 text-foreground">
                     {batch.skuName}
                   </td>
-                  <td className="whitespace-nowrap px-5 py-3.5 text-neutral-700">
+                  <td className="whitespace-nowrap px-5 py-3.5 text-foreground/80">
                     {batch.lotNumber || "—"}
                   </td>
-                  <td className="whitespace-nowrap px-5 py-3.5 text-right font-medium tabular-nums text-neutral-900">
+                  <td className="whitespace-nowrap px-5 py-3.5 text-right font-medium tabular-nums text-foreground">
                     {num.format(batch.pointsPerCode)}
                   </td>
-                  <td className="whitespace-nowrap px-5 py-3.5 text-neutral-600">
+                  <td className="whitespace-nowrap px-5 py-3.5 text-foreground/70">
                     {expires || "—"}
                   </td>
                 </tr>
@@ -386,7 +386,7 @@ function ExcelPreviewTab({
         </div>
 
         {batch.quantity > previewCount && (
-          <div className="border-t border-neutral-100 bg-neutral-50/50 px-5 py-3 text-center text-xs text-neutral-500">
+          <div className="border-t border-border bg-secondary/60 px-5 py-3 text-center text-xs text-muted-foreground">
             อีก {num.format(batch.quantity - previewCount)} แถว (รวมทั้งหมด{" "}
             {num.format(batch.quantity)} รหัส)
           </div>

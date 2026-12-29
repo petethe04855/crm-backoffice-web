@@ -36,7 +36,7 @@ export function DashboardTabs({
   return (
     <nav
       aria-label="แดชบอร์ด"
-      className="mb-6 flex flex-wrap gap-1 rounded-xl border border-neutral-200 bg-white p-1 shadow-sm"
+      className="mb-6 flex flex-wrap gap-1 rounded-xl border border-border bg-card p-1 shadow-sm"
     >
       {visible.map((tab) => {
         const isActive = active === tab.key;
@@ -49,8 +49,8 @@ export function DashboardTabs({
             className={cn(
               "flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm transition-colors",
               isActive
-                ? "bg-neutral-900 font-medium text-white"
-                : "text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900",
+                ? "bg-primary font-medium text-primary-foreground"
+                : "text-foreground/70 hover:bg-secondary hover:text-foreground",
             )}
           >
             <span aria-hidden>{tab.icon}</span>

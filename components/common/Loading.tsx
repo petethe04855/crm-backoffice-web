@@ -18,7 +18,7 @@ export const Loading: React.FC<LoadingProps> = ({
         className,
       )}
     >
-      <Loader2 className="h-8 w-8 animate-spin text-foreground mb-3" />
+      <Loader2 className="h-8 w-8 animate-spin text-primary mb-3" />
       <p className="text-sm">{message}</p>
     </div>
   );

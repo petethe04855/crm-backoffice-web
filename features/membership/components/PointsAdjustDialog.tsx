@@ -78,11 +78,11 @@ export function PointsAdjustDialog({
             maxLength={500}
             placeholder="เช่น ชดเชยแต้มจากปัญหาคูปอง / แก้ไขการกรอกรหัสผิด"
           />
-          <p className="text-xs text-neutral-500">เหตุผลถูกเก็บถาวรใน ledger เพื่อการตรวจสอบย้อนหลัง</p>
+          <p className="text-xs text-muted-foreground">เหตุผลถูกเก็บถาวรใน ledger เพื่อการตรวจสอบย้อนหลัง</p>
         </div>
-        {error && <p role="alert" className="text-xs text-red-600">{error}</p>}
+        {error && <p role="alert" className="text-xs text-destructive">{error}</p>}
         {mutation.error instanceof Error && (
-          <p role="alert" className="text-xs text-red-600">{mutation.error.message}</p>
+          <p role="alert" className="text-xs text-destructive">{mutation.error.message}</p>
         )}
         <div className="flex justify-end gap-2 pt-1">
           <Button type="button" variant="outline" onClick={close}>ยกเลิก</Button>

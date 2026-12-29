@@ -91,7 +91,7 @@ export function ConsentDocumentsView() {
                   value={form.content}
                   onChange={(e) => setForm({ ...form, content: e.target.value })}
                 />
-                <p className="text-xs text-neutral-500">แสดงเป็นข้อความธรรมดา เว้นบรรทัดว่างเพื่อขึ้นย่อหน้าใหม่</p>
+                <p className="text-xs text-muted-foreground">แสดงเป็นข้อความธรรมดา เว้นบรรทัดว่างเพื่อขึ้นย่อหน้าใหม่</p>
               </div>
               <div className="space-y-1.5">
                 <Label htmlFor="cd-pdf">ลิงก์ PDF (ถ้ามี)</Label>
@@ -108,7 +108,7 @@ export function ConsentDocumentsView() {
                 <span>
                   บังคับยอมรับ
                   {!canBeRequired(form.type) && (
-                    <span className="block text-xs text-neutral-500">ความยินยอมรับข่าวสารต้องให้สมาชิกเลือกเอง</span>
+                    <span className="block text-xs text-muted-foreground">ความยินยอมรับข่าวสารต้องให้สมาชิกเลือกเอง</span>
                   )}
                 </span>
               </label>
@@ -117,7 +117,7 @@ export function ConsentDocumentsView() {
                 เปิดใช้ทันที
               </label>
               {error && (
-                <p role="alert" className="text-xs text-red-600">
+                <p role="alert" className="text-xs text-destructive">
                   {error}
                 </p>
               )}
@@ -133,9 +133,9 @@ export function ConsentDocumentsView() {
           ) : docs.isError ? (
             <ErrorState message={docs.error.message} onRetry={() => docs.refetch()} />
           ) : (
-            <section className="rounded-xl border border-neutral-200 bg-white shadow-sm overflow-x-auto">
+            <section className="rounded-xl border border-border bg-card shadow-sm overflow-x-auto">
               <table className="w-full text-sm">
-                <thead className="bg-neutral-50 border-b border-neutral-200 text-xs text-neutral-600">
+                <thead className="bg-secondary border-b border-border text-xs text-foreground/70">
                   <tr>
                     <th className="px-5 py-3 whitespace-nowrap text-left">ประเภท</th>
                     <th className="px-5 py-3 whitespace-nowrap text-left">เวอร์ชัน</th>
@@ -145,17 +145,17 @@ export function ConsentDocumentsView() {
                     <th className="px-5 py-3 whitespace-nowrap text-right">จัดการ</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-neutral-100">
+                <tbody className="divide-y divide-border">
                   {(docs.data ?? []).map((d) => (
                     <tr key={d.id}>
                       <td className="px-5 py-3 whitespace-nowrap">{CONSENT_TYPE_LABELS[d.type] ?? d.type}</td>
                       <td className="px-5 py-3 whitespace-nowrap font-mono">v{d.version}</td>
                       <td className="px-5 py-3">
                         <p className="font-medium">{d.title}</p>
-                        <p className="mt-0.5 line-clamp-2 text-xs text-neutral-500">{d.content}</p>
+                        <p className="mt-0.5 line-clamp-2 text-xs text-muted-foreground">{d.content}</p>
                       </td>
                       <td className="px-5 py-3 whitespace-nowrap space-x-1">
-                        <Badge variant={d.isActive ? "default" : "subtle"}>{d.isActive ? "เปิดใช้" : "ปิด"}</Badge>
+                        <Badge variant={d.isActive ? "success" : "subtle"}>{d.isActive ? "เปิดใช้" : "ปิด"}</Badge>
                         {d.isRequired && <Badge variant="outline">บังคับ</Badge>}
                       </td>
                       <td className="px-5 py-3 whitespace-nowrap">{formatThaiDateTime(d.effectiveAt)}</td>
@@ -174,7 +174,7 @@ export function ConsentDocumentsView() {
                 </tbody>
               </table>
               {docs.data?.length === 0 && (
-                <p className="py-12 text-center text-sm text-neutral-500">
+                <p className="py-12 text-center text-sm text-muted-foreground">
                   ยังไม่มีเอกสาร — สมาชิกใหม่จะข้ามขั้นตอนยอมรับข้อตกลงจนกว่าจะเผยแพร่เอกสารบังคับ
                 </p>
               )}

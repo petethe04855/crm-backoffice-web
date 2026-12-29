@@ -55,14 +55,14 @@ export function LoginForm() {
         />
       </div>
       {error && (
-        <p role="alert" className="text-sm text-red-600">
+        <p role="alert" className="text-sm text-destructive">
           {error}
         </p>
       )}
-      <Button type="submit" className="w-full" disabled={login.isPending}>
+      <Button type="submit" className="h-11 w-full" disabled={login.isPending}>
         {login.isPending ? "กำลังเข้าสู่ระบบ…" : "เข้าสู่ระบบ"}
       </Button>
-      <p className="text-xs text-neutral-500">ใช้บัญชีเดียวกับระบบ ERP</p>
+      <p className="text-xs text-muted-foreground">ใช้บัญชีเดียวกับระบบ ERP</p>
     </form>
   );
 }

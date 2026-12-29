@@ -49,16 +49,16 @@ export function Toaster() {
       {items.map((t) => {
         const Icon = t.kind === "success" ? CheckCircle2 : t.kind === "warning" ? AlertTriangle : XCircle;
         const tone = {
-          success: { border: "border-emerald-200", icon: "text-emerald-600" },
-          warning: { border: "border-amber-200", icon: "text-amber-600" },
-          error: { border: "border-red-200", icon: "text-red-600" },
+          success: { border: "border-success-foreground/20", icon: "text-success-foreground" },
+          warning: { border: "border-warning-foreground/20", icon: "text-warning-foreground" },
+          error: { border: "border-danger-foreground/20", icon: "text-destructive" },
         }[t.kind];
         return (
           <div
             key={t.id}
             role={t.kind === "success" ? "status" : "alert"}
             className={cn(
-              "pointer-events-auto flex items-start gap-2 rounded-lg border bg-white px-4 py-3 text-sm shadow-lg",
+              "pointer-events-auto flex items-start gap-2 rounded-lg border bg-card px-4 py-3 text-sm shadow-lg",
               tone.border,
             )}
           >
@@ -66,11 +66,11 @@ export function Toaster() {
               className={cn("mt-0.5 h-4 w-4 shrink-0", tone.icon)}
               aria-hidden="true"
             />
-            <p className="flex-1 text-neutral-800">{t.message}</p>
+            <p className="flex-1 text-foreground">{t.message}</p>
             <button
               type="button"
               onClick={() => dismiss(t.id)}
-              className="text-neutral-400 hover:text-neutral-700"
+              className="text-muted-foreground hover:text-foreground/80"
               aria-label="ปิด"
             >
               <X className="h-4 w-4" />

@@ -12,18 +12,11 @@ import { mediaUrl } from "@/lib/media";
 import { LineVisibilityBadge } from "@/features/line-oa/components/LineVisibilityBadge";
 import { useDeletePromotion } from "../hooks/usePromotions";
 
-/** "18 พ.ย. 2569 10:00 → 20 พ.ย. 2569 20:00", or "ยังไม่กำหนด". */
-export function formatWindow(
-  p: Pick<Promotion, "displayStartAt" | "displayEndAt">,
-): string {
-  if (!p.displayStartAt || !p.displayEndAt) return "ยังไม่กำหนด";
-  return `${formatThaiDateTime(p.displayStartAt)} → ${formatThaiDateTime(p.displayEndAt)}`;
-}
-
-function Thumbnail({ src, alt }: { src: string; alt: string }) {
+/** Decorative: the promotion title is always next to it. */
+function Thumbnail({ src }: { src: string }) {
   if (!src) {
     return (
-      <div className="flex h-10 w-16 items-center justify-center rounded border border-dashed border-neutral-300 bg-neutral-50 text-neutral-400">
+      <div className="flex h-10 w-16 shrink-0 items-center justify-center rounded-md border border-dashed border-input bg-secondary/60 text-muted-foreground">
         <ImagePlus className="h-4 w-4" aria-hidden="true" />
       </div>
     );
@@ -32,8 +25,8 @@ function Thumbnail({ src, alt }: { src: string; alt: string }) {
     // eslint-disable-next-line @next/next/no-img-element -- uploaded files live on the API host
     <img
       src={mediaUrl(src)}
-      alt={alt}
-      className="h-10 w-16 rounded border border-neutral-200 object-cover"
+      alt=""
+      className="h-10 w-16 shrink-0 rounded-md border border-border object-cover"
     />
   );
 }
@@ -41,21 +34,29 @@ function Thumbnail({ src, alt }: { src: string; alt: string }) {
 function makeColumns(canManage: boolean, rows: Promotion[]): Column<Promotion>[] {
   return [
     {
-      key: "imageUrl",
-      label: "รูป",
-      render: (p) => <Thumbnail src={p.imageUrl} alt={p.title} />,
-    },
-    {
       key: "title",
-      label: "ชื่อ",
+      label: "โปรโมชั่น",
       render: (p) => (
-        <span className="font-medium text-neutral-900">{p.title}</span>
+        <div className="flex items-center gap-3">
+          <Thumbnail src={p.imageUrl} />
+          <span className="max-w-60 truncate font-semibold text-foreground" title={p.title}>
+            {p.title}
+          </span>
+        </div>
       ),
     },
     {
       key: "displayStartAt",
       label: "ช่วงที่แสดง",
-      render: (p) => formatWindow(p),
+      render: (p) =>
+        p.displayStartAt && p.displayEndAt ? (
+          <div>
+            <p>{formatThaiDateTime(p.displayStartAt)}</p>
+            <p className="text-[13px] text-muted-foreground">ถึง {formatThaiDateTime(p.displayEndAt)}</p>
+          </div>
+        ) : (
+          <span className="text-muted-foreground">ยังไม่กำหนด</span>
+        ),
     },
     {
       key: "status",

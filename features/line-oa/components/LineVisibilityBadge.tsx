@@ -3,9 +3,9 @@ import { cn, formatThaiDateTime } from "@/lib/utils";
 import { LINE_VISIBILITY_HINT, LINE_VISIBILITY_LABEL, type LineVisibility } from "../types/lineVisibility";
 
 function tone(v: LineVisibility): string {
-  if (v.visible) return "border-green-200 bg-green-50 text-green-800";
-  if (v.reason === "not_started") return "border-amber-200 bg-amber-50 text-amber-800";
-  return "border-neutral-200 bg-neutral-50 text-neutral-600";
+  if (v.visible) return "border-success-foreground/20 bg-success text-success-foreground";
+  if (v.reason === "not_started") return "border-warning-foreground/20 bg-warning text-warning-foreground";
+  return "border-border bg-secondary/60 text-foreground/70";
 }
 
 function Icon({ v, className }: { v: LineVisibility; className?: string }) {
@@ -16,14 +16,14 @@ function Icon({ v, className }: { v: LineVisibility; className?: string }) {
 
 /** Compact LINE OA status for list rows. */
 export function LineVisibilityBadge({ value }: { value?: LineVisibility | null }) {
-  if (!value) return <span className="text-neutral-400">—</span>;
+  if (!value) return <span className="text-muted-foreground">—</span>;
   const label =
     value.reason === "not_started" && value.from
       ? `รอเริ่ม ${formatThaiDateTime(value.from)}`
       : LINE_VISIBILITY_LABEL[value.reason] ?? value.reason;
   return (
     <span
-      className={cn("inline-flex items-center gap-1 whitespace-nowrap rounded-full border px-2 py-0.5 text-xs font-medium", tone(value))}
+      className={cn("inline-flex items-center gap-1 whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-semibold", tone(value), "border-transparent")}
       title={LINE_VISIBILITY_HINT[value.reason]}
     >
       <Icon v={value} className="h-3.5 w-3.5" />
@@ -36,7 +36,7 @@ export function LineVisibilityBadge({ value }: { value?: LineVisibility | null }
 export function LineVisibilityPanel({ value }: { value?: LineVisibility | null }) {
   if (!value) {
     return (
-      <div className="rounded-xl border border-neutral-200 bg-neutral-50 p-4 text-sm text-neutral-600">
+      <div className="rounded-xl border border-border bg-secondary/60 p-4 text-sm text-foreground/70">
         <p className="font-medium">LINE OA: ยังไม่แสดง</p>
         <p className="mt-1 text-xs">บันทึกก่อน แล้วกด &quot;บันทึกและแสดงใน LINE OA&quot; เพื่อให้สมาชิกเห็น</p>
       </div>

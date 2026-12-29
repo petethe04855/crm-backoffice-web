@@ -124,7 +124,7 @@ export function PromotionPriorityInput({
         onKeyDown={onKeyDown}
       />
       {error && (
-        <p role="alert" className="mt-1 text-[11px] leading-tight text-red-600">
+        <p role="alert" className="mt-1 text-[11px] leading-tight text-destructive">
           {error}
         </p>
       )}

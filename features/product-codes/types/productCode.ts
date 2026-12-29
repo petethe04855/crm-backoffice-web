@@ -7,11 +7,11 @@ export const BATCH_STATUS_LABEL: Record<BatchStatus, string> = {
   void: "ยกเลิก",
 };
 
-export const BATCH_STATUS_VARIANT: Record<BatchStatus, "default" | "secondary" | "outline" | "subtle" | "destructive"> = {
+export const BATCH_STATUS_VARIANT: Record<BatchStatus, "success" | "warning" | "danger" | "info" | "subtle"> = {
   draft: "subtle",
-  exported: "secondary",
-  active: "default",
-  void: "destructive",
+  exported: "info",
+  active: "success",
+  void: "danger",
 };
 
 export interface BatchStats {

@@ -117,7 +117,7 @@ export function ImageUpload({
         <div
           className={cn(
             "relative flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-dashed border-border bg-muted",
-            fieldError && !shown && "border-destructive bg-red-50",
+            fieldError && !shown && "border-destructive bg-danger",
           )}
         >
           {shown ? (

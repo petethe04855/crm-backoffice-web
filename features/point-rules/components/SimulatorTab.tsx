@@ -37,9 +37,9 @@ export function SimulatorTab() {
   const result = simulate.data;
 
   return (
-    <section className="rounded-xl border border-neutral-200 bg-white p-5 shadow-sm">
+    <section className="rounded-xl border border-border bg-card p-5 shadow-sm">
       <h2 className="text-sm font-semibold">เครื่องคิดทดสอบ</h2>
-      <p className="mb-4 text-xs text-neutral-500">ลองดูว่าสมาชิกจะได้กี่แต้มตามกติกาที่เปิดอยู่ ไม่มีการให้แต้มจริง</p>
+      <p className="mb-4 text-xs text-muted-foreground">ลองดูว่าสมาชิกจะได้กี่แต้มตามกติกาที่เปิดอยู่ ไม่มีการให้แต้มจริง</p>
       <form onSubmit={submit} className="grid grid-cols-1 gap-4 sm:grid-cols-4">
         <div className="space-y-1.5">
           <Label htmlFor="sim-tier">ระดับสมาชิก</Label>
@@ -72,16 +72,16 @@ export function SimulatorTab() {
       </form>
 
       {(localError || simulate.error) && (
-        <p role="alert" className="mt-3 text-sm text-red-600">
+        <p role="alert" className="mt-3 text-sm text-destructive">
           {localError ?? simulate.error?.message}
         </p>
       )}
 
       {result && !localError && (
-        <div className="mt-5 rounded-lg bg-neutral-50 p-4">
-          <p className="text-xs text-neutral-500">แต้มที่จะได้</p>
+        <div className="mt-5 rounded-lg bg-secondary/60 p-4">
+          <p className="text-xs text-muted-foreground">แต้มที่จะได้</p>
           <p className="text-2xl font-semibold">{result.points.toLocaleString("th-TH")}</p>
-          <p className="mt-2 text-xs text-neutral-600">
+          <p className="mt-2 text-xs text-foreground/70">
             {result.rules.length === 0
               ? "ไม่มีกติกาที่เข้าเงื่อนไข — ได้เท่าแต้มต่อรหัส"
               : `กติกาที่ใช้: ${result.rules.map((r) => `#${r.id} ${EARN_RULE_TYPE_LABEL[r.type]} ×${r.multiplier}`).join(", ")}`}

@@ -164,13 +164,13 @@ export const HOLDER_STATUS_LABEL: Record<HolderStatus, string> = {
   cancelled: "ยกเลิก",
 };
 
-export const STATUS_VARIANT: Record<CouponStatus | HolderStatus, "default" | "secondary" | "outline" | "subtle" | "destructive"> = {
+export const STATUS_VARIANT: Record<CouponStatus | HolderStatus, "success" | "warning" | "danger" | "info" | "subtle"> = {
   draft: "subtle",
-  active: "default",
-  paused: "secondary",
-  ended: "outline",
-  available: "default",
-  used: "secondary",
-  expired: "outline",
-  cancelled: "destructive",
+  active: "success",
+  paused: "warning",
+  ended: "subtle",
+  available: "success",
+  used: "info",
+  expired: "subtle",
+  cancelled: "danger",
 };

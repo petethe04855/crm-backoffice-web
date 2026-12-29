@@ -46,16 +46,6 @@ export function useUpdateMemberStatus(id: number) {
   });
 }
 
-export function useUnlinkLine(id: number) {
-  const qc = useQueryClient();
-  return useMutation({
-    mutationFn: () => membersApi.unlinkLine(id),
-    onSuccess: () => {
-      qc.invalidateQueries({ queryKey: memberKeys.detail(id) });
-    },
-  });
-}
-
 export function useAddTag(id: number) {
   const qc = useQueryClient();
   return useMutation({

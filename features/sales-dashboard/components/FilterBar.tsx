@@ -1,11 +1,10 @@
 "use client";
 
-import { SEARCH_FORM_FULL_ROW, SEARCH_FORM_GRID, SearchPanel } from "@/components/common/SearchPanel";
+import { RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
 import { cn } from "@/lib/utils";
-import { formatThaiDate } from "@/lib/thaiDate";
 import {
   CHANNEL_OPTIONS,
   PRESETS,
@@ -15,15 +14,13 @@ import {
   type DateRange,
   type PresetKey,
   formatBaht,
-  daysInclusive,
 } from "../lib/dashboard";
 import type { SalesFilters, SalesSummary } from "../types/salesDashboard";
 import { ThaiDateRangeInput } from "@/components/form/ThaiDateRangeInput";
 
 /**
- * Filter panel of the dashboard, built on the shared SearchPanel so it reads
- * like the sidebar of every other backoffice screen: date range first, then the
- * quick presets, then channel and region. Channel pills and the region select
+ * Filter bar of the dashboard, one compact row above the report: date range
+ * first, then the quick presets, then channel and region. Channel pills and the region select
  * are optional so the members tab can render a date-only panel.
  */
 export function FilterBar({
@@ -56,18 +53,11 @@ export function FilterBar({
     to: filters.dateTo,
   });
   const valid = isRangeValid(draft.from, draft.to);
-  const days = daysInclusive(filters.dateFrom, filters.dateTo);
-  const activeCount = [
-    filters.dateFrom,
-    filters.dateTo,
-    filters.channel,
-    filters.region,
-  ].filter(Boolean).length;
 
   return (
-    <SearchPanel onReset={onReset} activeFilterCount={activeCount}>
-      <div className={SEARCH_FORM_GRID}>
-        <div className="space-y-1.5">
+    <section aria-label="ตัวกรองรายงาน" className="rounded-xl border border-border bg-card px-5 py-4 shadow-sm">
+      <div className="flex flex-wrap items-end gap-x-5 gap-y-3.5">
+        <div className="w-full space-y-1.5 sm:w-72">
           <Label htmlFor="sd-range">ช่วงวันที่</Label>
           <ThaiDateRangeInput
             id="sd-range"
@@ -76,19 +66,19 @@ export function FilterBar({
           />
         </div>
 
-        <div className="space-y-1.5">
-          <Label>ช่วงด่วน</Label>
-          <div className="flex flex-wrap gap-1.5">
+        <div>
+          <div role="group" aria-label="ช่วงด่วน" className="flex flex-wrap gap-1.5">
             {PRESETS.map((preset) => (
               <button
                 type="button"
                 key={preset.key}
+                aria-pressed={activePreset === preset.key}
                 onClick={() => onPreset(preset.key)}
                 className={cn(
-                  "rounded-md border px-2.5 py-1 text-xs transition-colors",
+                  "min-h-9 rounded-lg border px-3 text-[13px] transition-colors",
                   activePreset === preset.key
-                    ? "border-neutral-900 bg-neutral-900 font-medium text-white"
-                    : "border-neutral-200 text-neutral-600 hover:bg-neutral-100",
+                    ? "border-primary/40 bg-primary-soft font-semibold text-primary-soft-foreground"
+                    : "border-border text-foreground/70 hover:bg-secondary",
                 )}
               >
                 {preset.label}
@@ -107,10 +97,10 @@ export function FilterBar({
                   key={option.value}
                   onClick={() => onChannel(option.value)}
                   className={cn(
-                    "rounded-md border px-2.5 py-1 text-xs transition-colors",
+                    "min-h-9 rounded-lg border px-3 text-[13px] transition-colors",
                     filters.channel === option.value
-                      ? "border-neutral-900 bg-neutral-900 font-medium text-white"
-                      : "border-neutral-200 text-neutral-600 hover:bg-neutral-100",
+                      ? "border-primary/40 bg-primary-soft font-semibold text-primary-soft-foreground"
+                      : "border-border text-foreground/70 hover:bg-secondary",
                   )}
                 >
                   <span aria-hidden>{option.icon}</span> {option.label}
@@ -138,38 +128,26 @@ export function FilterBar({
           </div>
         )}
 
-        {!valid && (
-          <p role="alert" className={`${SEARCH_FORM_FULL_ROW} text-xs text-red-600`}>
-            ช่วงวันที่ต้องเรียงถูกและไม่เกิน 366 วัน
-          </p>
-        )}
-
-        <div className={`${SEARCH_FORM_FULL_ROW} flex flex-col gap-3 border-t border-neutral-100 pt-3 sm:flex-row sm:items-center sm:justify-between`}>
-          <div className="space-y-1 text-xs text-neutral-500">
-            <p>
-              {days} วัน · {formatThaiDate(filters.dateFrom)} →{" "}
-              {formatThaiDate(filters.dateTo)}
-            </p>
-            {summary && (
-              <p>
-                ยอดรวม{" "}
-                <span className="font-medium text-neutral-900">
-                  {formatBaht(summary.sales)}
-                </span>
-              </p>
-            )}
-            {fetching && <p>กำลังอัปเดต…</p>}
-          </div>
-          <Button
-            type="button"
-            className="w-full sm:w-auto sm:min-w-32"
-            onClick={onApply}
-            disabled={!valid || fetching}
-          >
-            ใช้ช่วงนี้
+        <div className="ml-auto flex items-center gap-2">
+          <Button type="button" variant="ghost" className="text-foreground/70" onClick={onReset} title="ล้างตัวกรองทั้งหมด">
+            <RotateCcw className="mr-1.5 h-4 w-4" aria-hidden="true" />
+            ล้าง
+          </Button>
+          <Button type="button" onClick={onApply} disabled={!valid || fetching}>
+            {fetching ? "กำลังอัปเดต…" : "ใช้ช่วงนี้"}
           </Button>
         </div>
       </div>
-    </SearchPanel>
+      {!valid && (
+        <p role="alert" className="mt-3 text-xs text-destructive">
+          ช่วงวันที่ต้องเรียงถูกและไม่เกิน 366 วัน
+        </p>
+      )}
+      {summary && (
+        <p className="mt-3 text-xs text-muted-foreground">
+          ยอดรวม <span className="font-medium text-foreground">{formatBaht(summary.sales)}</span>
+        </p>
+      )}
+    </section>
   );
 }

@@ -33,15 +33,15 @@ function Field({ id, label, error, hint, children }: { id: string; label: string
     <div className="space-y-1.5">
       <Label htmlFor={id}>{label}</Label>
       {children}
-      {hint && !error && <p className="text-xs text-neutral-500">{hint}</p>}
-      {error && <p className="text-xs text-red-600">{error}</p>}
+      {hint && !error && <p className="text-xs text-muted-foreground">{hint}</p>}
+      {error && <p className="text-xs text-destructive">{error}</p>}
     </div>
   );
 }
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section className="space-y-4 rounded-xl border border-neutral-200 bg-white p-5 shadow-sm">
+    <section className="space-y-4 rounded-xl border border-border bg-card p-5 shadow-sm">
       <h2 className="text-sm font-semibold">{title}</h2>
       {children}
     </section>
@@ -107,14 +107,14 @@ export function SKUSelect({
           </option>
         ))}
       </Select>
-      {options.isError && <p className="text-xs text-red-600">{options.error.message}</p>}
+      {options.isError && <p className="text-xs text-destructive">{options.error.message}</p>}
       {options.data && items.length === 0 && (
-        <p className="text-xs text-neutral-500">{filter ? "ไม่พบสินค้าตามคำค้น" : "ERP ยังไม่มีสินค้าที่เปิดขาย"}</p>
+        <p className="text-xs text-muted-foreground">{filter ? "ไม่พบสินค้าตามคำค้น" : "ERP ยังไม่มีสินค้าที่เปิดขาย"}</p>
       )}
       {(total > items.length || filter) && !disabled && (
         <div className="space-y-1">
           <div className="relative">
-            <Search className="pointer-events-none absolute left-2.5 top-2.5 h-4 w-4 text-neutral-400" aria-hidden="true" />
+            <Search className="pointer-events-none absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" aria-hidden="true" />
             <Input
               aria-label="กรองสินค้าใน ERP"
               className="pl-8"
@@ -124,7 +124,7 @@ export function SKUSelect({
             />
           </div>
           {total > items.length && (
-            <p className="text-xs text-neutral-500">
+            <p className="text-xs text-muted-foreground">
               แสดง {items.length.toLocaleString("th-TH")} จาก {total.toLocaleString("th-TH")} รายการ พิมพ์เพื่อกรอง
             </p>
           )}
@@ -223,13 +223,13 @@ export function RewardForm({ reward, canManage }: { reward?: Reward; canManage: 
             ["แลกไปแล้ว", reward.redeemedCount.toLocaleString("th-TH")],
             ["ซิงก์ล่าสุด", reward.stockSyncedAt ? formatThaiDateTime(reward.stockSyncedAt) : "—"],
           ].map(([label, value]) => (
-            <div key={label} className="rounded-xl border border-neutral-200 bg-white p-4 shadow-sm">
-              <p className="text-xs text-neutral-500">{label}</p>
+            <div key={label} className="rounded-xl border border-border bg-card p-4 shadow-sm">
+              <p className="text-xs text-muted-foreground">{label}</p>
               <p className="mt-1 text-xl font-semibold">{value}</p>
             </div>
           ))}
           {reward.stockStale && (
-            <p className="col-span-full text-xs text-amber-700">ข้อมูลสต็อกจาก ERP ไม่อัปเดตเกิน 30 นาที (ERP อาจเชื่อมต่อไม่ได้)</p>
+            <p className="col-span-full text-xs text-warning-foreground">ข้อมูลสต็อกจาก ERP ไม่อัปเดตเกิน 30 นาที (ERP อาจเชื่อมต่อไม่ได้)</p>
           )}
         </div>
       )}
@@ -243,8 +243,8 @@ export function RewardForm({ reward, canManage }: { reward?: Reward; canManage: 
               disabled={readOnly || skuLocked}
               onPick={pick}
             />
-            {skuLocked && <p className="text-xs text-amber-700">มีสมาชิกแลกแล้ว เปลี่ยนสินค้าไม่ได้ (สร้างของรางวัลใหม่แทน)</p>}
-            {errors.erpSkuId && <p className="text-xs text-red-600">{errors.erpSkuId}</p>}
+            {skuLocked && <p className="text-xs text-warning-foreground">มีสมาชิกแลกแล้ว เปลี่ยนสินค้าไม่ได้ (สร้างของรางวัลใหม่แทน)</p>}
+            {errors.erpSkuId && <p className="text-xs text-destructive">{errors.erpSkuId}</p>}
           </Section>
 
           <Section title="ข้อมูลที่สมาชิกเห็น">
@@ -317,7 +317,7 @@ export function RewardForm({ reward, canManage }: { reward?: Reward; canManage: 
         <aside className="space-y-4">
           <LineVisibilityPanel value={reward?.lineVisibility} />
           {!readOnly && (
-            <div className="space-y-2 rounded-xl border border-neutral-200 bg-white p-4 shadow-sm">
+            <div className="space-y-2 rounded-xl border border-border bg-card p-4 shadow-sm">
               {canShow && (
                 <Button type="button" className="w-full" disabled={pending} onClick={() => submit(null, true)}>
                   {saveAndShow.isPending ? "กำลังบันทึก…" : "บันทึกและแสดงใน LINE OA"}
@@ -327,16 +327,16 @@ export function RewardForm({ reward, canManage }: { reward?: Reward; canManage: 
                 {save.isPending ? "กำลังบันทึก…" : reward ? "บันทึกการแก้ไข" : "บันทึกเป็นฉบับร่าง"}
               </Button>
               {saveError && (
-                <p role="alert" className="text-sm text-red-600">
+                <p role="alert" className="text-sm text-destructive">
                   {saveError.message}
                 </p>
               )}
-              {saved && !saveError && <p className="text-sm text-green-700">บันทึกแล้ว</p>}
+              {saved && !saveError && <p className="text-sm text-success-foreground">บันทึกแล้ว</p>}
             </div>
           )}
           {reward && canManage && NEXT_STATUS[reward.status] && (
-            <div className="space-y-2 rounded-xl border border-neutral-200 bg-white p-4 shadow-sm">
-              <div className="flex items-center gap-2 text-xs text-neutral-500">
+            <div className="space-y-2 rounded-xl border border-border bg-card p-4 shadow-sm">
+              <div className="flex items-center gap-2 text-xs text-muted-foreground">
                 สถานะ <Badge variant={STATUS_VARIANT[reward.status]}>{REWARD_STATUS_LABEL[reward.status]}</Badge>
               </div>
               <div className="flex flex-wrap gap-2">
@@ -353,7 +353,7 @@ export function RewardForm({ reward, canManage }: { reward?: Reward; canManage: 
                 ))}
               </div>
               {status.error && (
-                <p role="alert" className="text-sm text-red-600">
+                <p role="alert" className="text-sm text-destructive">
                   {status.error.message}
                 </p>
               )}

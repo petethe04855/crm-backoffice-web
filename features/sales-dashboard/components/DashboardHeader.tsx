@@ -15,8 +15,8 @@ export function DashboardHeader({ range, masked }: { range?: SalesRange; masked?
       title="สมาชิกและการแลกของรางวัล"
       description="ผู้สมัคร LINE OA แยกเพศ อายุ และ SKU แรกที่กรอกรหัส"
       actions={
-        <div className="text-right text-sm text-neutral-500">
-          <p className="font-medium text-neutral-700">
+        <div className="text-right text-sm text-muted-foreground">
+          <p className="font-medium text-foreground/80">
             {range ? formatRange(range.from, range.to) : "—"}
           </p>
           <p className="mt-1 text-xs">

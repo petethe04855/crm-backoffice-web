@@ -30,7 +30,7 @@ export function CreateBatchView() {
         }
       />
 
-      <section className="max-w-3xl rounded-xl border border-neutral-200 bg-white p-6 shadow-sm">
+      <section className="max-w-3xl rounded-xl border border-border bg-card p-6 shadow-sm">
         <BatchForm
           initialValues={EMPTY_BATCH_FORM}
           submitLabel="สร้างล็อต (ร่าง)"

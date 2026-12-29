@@ -33,9 +33,9 @@ import { CouponForm } from "./CouponForm";
 
 function Stat({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-xl border border-neutral-200 bg-white p-4 shadow-sm">
-      <p className="text-xs text-neutral-500">{label}</p>
-      <p className="mt-1 text-xl font-semibold text-neutral-900">{value}</p>
+    <div className="rounded-xl border border-border bg-card p-4 shadow-sm">
+      <p className="text-xs text-muted-foreground">{label}</p>
+      <p className="mt-1 text-xl font-semibold text-foreground">{value}</p>
     </div>
   );
 }
@@ -52,8 +52,8 @@ function CouponActions({ coupon }: { coupon: Coupon }) {
     transition.mutate({ id: coupon.id, action }, { onSuccess: () => setConfirm(null) });
 
   return (
-    <div className="space-y-2 rounded-xl border border-neutral-200 bg-white p-4 shadow-sm">
-      <p className="text-xs text-neutral-500">สถานะคูปอง</p>
+    <div className="space-y-2 rounded-xl border border-border bg-card p-4 shadow-sm">
+      <p className="text-xs text-muted-foreground">สถานะคูปอง</p>
       <div className="flex flex-wrap gap-2">
         {(coupon.status === "draft" || coupon.status === "paused") && (
           <Button type="button" onClick={() => run("activate")} disabled={transition.isPending}>
@@ -71,13 +71,13 @@ function CouponActions({ coupon }: { coupon: Coupon }) {
           </Button>
         )}
         {coupon.claimedCount === 0 && (
-          <Button type="button" variant="destructive" onClick={() => setConfirm("delete")}>
+          <Button type="button" variant="destructive-outline" onClick={() => setConfirm("delete")}>
             ลบ
           </Button>
         )}
       </div>
       {error && !confirm && (
-        <p role="alert" className="text-sm text-red-600">
+        <p role="alert" className="text-sm text-destructive">
           {error.message}
         </p>
       )}
@@ -108,9 +108,9 @@ function CouponActions({ coupon }: { coupon: Coupon }) {
           </>
         }
       >
-        <p className="text-sm text-neutral-700">{coupon.name}</p>
+        <p className="text-sm text-foreground/80">{coupon.name}</p>
         {error && (
-          <p role="alert" className="mt-3 text-sm text-red-600">
+          <p role="alert" className="mt-3 text-sm text-destructive">
             {error.message}
           </p>
         )}
@@ -155,14 +155,14 @@ export function CancelCouponDialog({ holder, onClose }: { holder: MemberCoupon |
       }
     >
       {holder && (
-        <p className="mb-3 text-sm text-neutral-700">
+        <p className="mb-3 text-sm text-foreground/80">
           {holder.code} · {holder.memberName || holder.memberCode}
         </p>
       )}
       <Label htmlFor="cancel-reason">เหตุผล (อย่างน้อย 3 ตัวอักษร)</Label>
       <Textarea id="cancel-reason" rows={3} value={reason} onChange={(e) => setReason(e.target.value)} />
       {cancel.error && (
-        <p role="alert" className="mt-3 text-sm text-red-600">
+        <p role="alert" className="mt-3 text-sm text-destructive">
           {cancel.error.message}
         </p>
       )}

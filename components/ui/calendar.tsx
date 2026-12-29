@@ -60,12 +60,12 @@ function Calendar({
         selected:
           "[&>button]:bg-primary [&>button]:text-primary-foreground [&>button]:hover:bg-primary [&>button]:hover:text-primary-foreground",
         // Range: dark ends, light middle (as in shadcn's range calendar).
-        range_start: "rounded-l-md bg-secondary",
-        range_end: "rounded-r-md bg-secondary",
+        range_start: "rounded-l-md bg-primary-soft",
+        range_end: "rounded-r-md bg-primary-soft",
         range_middle:
-          "bg-secondary [&>button]:!bg-transparent [&>button]:!text-foreground [&>button]:hover:!bg-neutral-200",
+          "bg-primary-soft [&>button]:!bg-transparent [&>button]:!text-foreground [&>button]:hover:!bg-primary/15",
         today:
-          "[&>button]:font-semibold [&>button]:ring-1 [&>button]:ring-inset [&>button]:ring-neutral-400",
+          "[&>button]:font-semibold [&>button]:ring-1 [&>button]:ring-inset [&>button]:ring-primary/50",
         outside: "[&>button]:text-muted-foreground/60",
         disabled: "[&>button]:opacity-40",
         hidden: "invisible",

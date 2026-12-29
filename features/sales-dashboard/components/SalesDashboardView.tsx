@@ -47,8 +47,8 @@ export function SalesDashboardView() {
         title="สมาชิกและการแลกของรางวัล"
         description="ผู้สมัคร LINE OA แยกเพศ อายุ และ SKU แรกที่กรอกรหัส — ข้อมูลจาก CRM"
         actions={
-          <div className="text-right text-sm text-neutral-500">
-            <p className="font-medium text-neutral-700">
+          <div className="text-right text-sm text-muted-foreground">
+            <p className="font-medium text-foreground/80">
               {formatThaiDate(filters.dateFrom)} – {formatThaiDate(filters.dateTo)}
             </p>
             <p className="mt-1 text-xs">{daysInclusive(filters.dateFrom, filters.dateTo)} วัน</p>
@@ -57,7 +57,7 @@ export function SalesDashboardView() {
       />
 
       {!canView ? (
-        <div className="rounded-xl border border-amber-200 bg-amber-50 p-5 text-sm text-amber-800">
+        <div className="rounded-xl border border-warning-foreground/20 bg-warning p-5 text-sm text-warning-foreground">
           ต้องมีสิทธิ์ดูรายงาน (reports.view) เพื่อเปิดหน้านี้
         </div>
       ) : (
@@ -80,7 +80,7 @@ export function SalesDashboardView() {
         />
       )}
 
-      <p className="mt-6 text-xs text-neutral-400">
+      <p className="mt-6 text-xs text-muted-foreground">
         ข้อมูลจาก CRM · โซนเวลา Asia/Bangkok
       </p>
     </div>

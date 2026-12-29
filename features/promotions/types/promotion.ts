@@ -120,11 +120,11 @@ export const DISPLAY_STATUS_LABEL: Record<PromotionDisplayStatus, string> = {
 /** Tailwind classes for each computed status. */
 export const DISPLAY_STATUS_VARIANT: Record<
   PromotionDisplayStatus,
-  "default" | "secondary" | "destructive" | "outline" | "subtle"
+  "success" | "warning" | "danger" | "info" | "subtle"
 > = {
   draft: "subtle",
-  scheduled: "outline",
-  live: "default",
-  expired: "destructive",
-  archived: "secondary",
+  scheduled: "info",
+  live: "success",
+  expired: "subtle",
+  archived: "subtle",
 };

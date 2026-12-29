@@ -104,7 +104,7 @@ function CategoryManager({ open, onClose }: { open: boolean; onClose: () => void
           เพิ่ม
         </Button>
       </form>
-      <ul className="divide-y divide-neutral-100">
+      <ul className="divide-y divide-border">
         {(categories.data ?? []).map((c) => (
           <li key={c.id} className="flex items-center justify-between py-2 text-sm">
             {c.name}
@@ -113,10 +113,10 @@ function CategoryManager({ open, onClose }: { open: boolean; onClose: () => void
             </Button>
           </li>
         ))}
-        {categories.data?.length === 0 && <li className="py-2 text-sm text-neutral-500">ยังไม่มีหมวด</li>}
+        {categories.data?.length === 0 && <li className="py-2 text-sm text-muted-foreground">ยังไม่มีหมวด</li>}
       </ul>
       {error && (
-        <p role="alert" className="mt-3 text-sm text-red-600">
+        <p role="alert" className="mt-3 text-sm text-destructive">
           {error.message}
         </p>
       )}
@@ -132,9 +132,9 @@ function makeColumns(canManage: boolean): Column<Reward>[] {
     render: (r) =>
       r.imageUrl ? (
         // eslint-disable-next-line @next/next/no-img-element -- uploaded files live on the API host
-        <img src={mediaUrl(r.imageUrl)} alt="" className="h-10 w-10 rounded border border-neutral-200 object-cover" />
+        <img src={mediaUrl(r.imageUrl)} alt="" className="h-10 w-10 rounded border border-border object-cover" />
       ) : (
-        <div className="flex h-10 w-10 items-center justify-center rounded border border-dashed border-neutral-300 text-neutral-400">
+        <div className="flex h-10 w-10 items-center justify-center rounded border border-dashed border-input text-muted-foreground">
           <ImagePlus className="h-4 w-4" aria-hidden="true" />
         </div>
       ),
@@ -142,7 +142,7 @@ function makeColumns(canManage: boolean): Column<Reward>[] {
   {
     key: "name",
     label: "ชื่อ",
-    render: (r) => <span className="font-medium text-neutral-900">{r.name}</span>,
+    render: (r) => <span className="font-medium text-foreground">{r.name}</span>,
   },
   { key: "skuCode", label: "SKU" },
   { key: "pointsCost", label: "แต้มที่ใช้แลก", render: (r) => r.pointsCost.toLocaleString("th-TH") },
@@ -152,7 +152,7 @@ function makeColumns(canManage: boolean): Column<Reward>[] {
     render: (r) => (
       <span className="inline-flex items-center gap-1">
         {describeStock(r)}
-        {r.stockStale && <AlertTriangle className="h-3.5 w-3.5 text-amber-600" aria-label="ข้อมูลสต็อกไม่อัปเดต" />}
+        {r.stockStale && <AlertTriangle className="h-3.5 w-3.5 text-warning-foreground" aria-label="ข้อมูลสต็อกไม่อัปเดต" />}
       </span>
     ),
   },

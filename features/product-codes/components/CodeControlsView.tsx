@@ -24,10 +24,10 @@ import {
 
 function Card({ title, description, children }: { title: string; description?: string; children: React.ReactNode }) {
   return (
-    <section className="space-y-4 rounded-xl border border-neutral-200 bg-white p-5 shadow-sm">
+    <section className="space-y-4 rounded-xl border border-border bg-card p-5 shadow-sm">
       <div>
         <h2 className="text-sm font-semibold">{title}</h2>
-        {description && <p className="mt-1 text-xs text-neutral-500">{description}</p>}
+        {description && <p className="mt-1 text-xs text-muted-foreground">{description}</p>}
       </div>
       {children}
     </section>
@@ -42,7 +42,7 @@ export function CodeControlsView() {
         title="ตั้งค่าการกรอกรหัส"
         description="โควตาต่อวัน, การล็อกเมื่อกรอกผิด, สมาชิกที่ถูกล็อก 24 ชม. และผู้ทดสอบที่ใช้รหัสจากล็อตทดสอบได้"
       />
-      <Link href="/product-codes" className="mb-4 inline-flex items-center gap-1 text-sm text-neutral-600 hover:underline">
+      <Link href="/product-codes" className="mb-4 inline-flex items-center gap-1 text-sm text-foreground/70 hover:underline">
         <ArrowLeft className="h-4 w-4" aria-hidden />
         กลับไปล็อตรหัส
       </Link>
@@ -93,7 +93,7 @@ function PolicyCard() {
         {field("dailyQuota", "จำนวนรหัสที่กรอกได้ต่อวัน")}
         {field("wrongPerHour", "กรอกผิดกี่ครั้งใน 1 ชม. จึงล็อก 1 ชม.")}
         {field("wrongPerDay", "กรอกผิดกี่ครั้งใน 24 ชม. จึงล็อก 24 ชม. และแจ้งเตือน")}
-        {save.error && <p className="text-xs text-red-600">{save.error.message}</p>}
+        {save.error && <p className="text-xs text-destructive">{save.error.message}</p>}
         {isOwner && (
           <Button type="submit" disabled={save.isPending || !draft}>
             {save.isPending ? "กำลังบันทึก…" : "บันทึก"}
@@ -113,15 +113,15 @@ function FlaggedCard() {
       ) : flagged.isError ? (
         <ErrorState message={flagged.error.message} onRetry={() => flagged.refetch()} />
       ) : flagged.data?.length === 0 ? (
-        <p className="text-sm text-neutral-500">ไม่มีสมาชิกที่ถูกล็อก</p>
+        <p className="text-sm text-muted-foreground">ไม่มีสมาชิกที่ถูกล็อก</p>
       ) : (
-        <ul className="divide-y divide-neutral-100 text-sm">
+        <ul className="divide-y divide-border text-sm">
           {flagged.data?.map((f) => (
             <li key={f.memberId} className="flex items-center justify-between gap-3 py-2">
               <Link href={`/members/${f.memberId}`} className="min-w-0 hover:underline">
                 <span className="font-mono">{f.memberCode}</span> {f.name}
               </Link>
-              <span className="shrink-0 text-xs text-neutral-500">
+              <span className="shrink-0 text-xs text-muted-foreground">
                 ผิด {f.wrong} ครั้ง · ล่าสุด {formatThaiDateTime(f.lastAt)}
               </span>
             </li>
@@ -160,14 +160,14 @@ function TestersCard() {
           </Button>
         </form>
       )}
-      {add.error && <p className="text-xs text-red-600">{add.error.message}</p>}
+      {add.error && <p className="text-xs text-destructive">{add.error.message}</p>}
       {testers.isLoading ? (
         <Loading />
       ) : testers.isError ? (
         <ErrorState message={testers.error.message} onRetry={() => testers.refetch()} />
       ) : (
         <table className="w-full text-sm">
-          <thead className="text-xs text-neutral-500">
+          <thead className="text-xs text-muted-foreground">
             <tr>
               <th className="py-2 text-left">สมาชิก</th>
               <th className="py-2 text-left">อีเมล</th>
@@ -175,7 +175,7 @@ function TestersCard() {
               <th className="py-2 text-right">จัดการ</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-neutral-100">
+          <tbody className="divide-y divide-border">
             {testers.data?.map((t) => (
               <tr key={t.memberId}>
                 <td className="py-2">
@@ -193,7 +193,7 @@ function TestersCard() {
           </tbody>
         </table>
       )}
-      {testers.data?.length === 0 && <p className="text-sm text-neutral-500">ยังไม่มีผู้ทดสอบ</p>}
+      {testers.data?.length === 0 && <p className="text-sm text-muted-foreground">ยังไม่มีผู้ทดสอบ</p>}
     </Card>
   );
 }

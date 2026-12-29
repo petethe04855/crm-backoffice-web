@@ -72,7 +72,7 @@ export function RowActions({
             <Button
               type="button"
               size="sm"
-              variant="destructive"
+              variant={remove.disabledReason ? "outline" : "destructive-outline"}
               disabled={Boolean(remove.disabledReason) || busy !== null}
               onClick={() => exec("delete", remove)}
             >
@@ -83,7 +83,7 @@ export function RowActions({
         )}
       </div>
       {error && (
-        <p role="alert" className="max-w-xs whitespace-normal text-right text-xs text-red-600">
+        <p role="alert" className="max-w-xs whitespace-normal text-right text-xs text-destructive">
           {error}
         </p>
       )}

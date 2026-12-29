@@ -32,12 +32,12 @@ function TagEditor({
   };
 
   return (
-    <section className="rounded-xl border border-neutral-200 bg-white p-5 shadow-sm">
+    <section className="rounded-xl border border-border bg-card p-5 shadow-sm">
       <h2 className="text-sm font-semibold mb-3">แท็ก</h2>
       <div className="flex flex-wrap gap-2">
-        {tags.length === 0 && <p className="text-sm text-neutral-500">ยังไม่มีแท็ก</p>}
+        {tags.length === 0 && <p className="text-sm text-muted-foreground">ยังไม่มีแท็ก</p>}
         {tags.map((t) => (
-          <Badge key={t.tag} variant="secondary" className="gap-1 pr-1">
+          <Badge key={t.tag} variant="info" className="gap-1 pr-1">
             {t.tag}
             {canManage && (
               <button
@@ -67,7 +67,7 @@ function TagEditor({
         </form>
       )}
       {(addTag.error instanceof Error || removeTag.error instanceof Error) && (
-        <p role="alert" className="mt-2 text-xs text-red-600">
+        <p role="alert" className="mt-2 text-xs text-destructive">
           {(addTag.error as Error | null)?.message ?? (removeTag.error as Error | null)?.message}
         </p>
       )}
@@ -105,7 +105,7 @@ export function MemberNotesTab({
     <div className="space-y-4">
       <TagEditor memberId={memberId} tags={tags} canManage={canManageTags} />
 
-      <section className="rounded-xl border border-neutral-200 bg-white p-5 shadow-sm">
+      <section className="rounded-xl border border-border bg-card p-5 shadow-sm">
         <h2 className="text-sm font-semibold mb-3">โน้ตหลังบ้าน</h2>
         {canAddNotes ? (
           <form onSubmit={submit} className="space-y-2">
@@ -118,28 +118,28 @@ export function MemberNotesTab({
               placeholder="บันทึกสิ่งที่ทีมควรรู้ เช่น ลูกค้าโทรมาถามแต้ม, ร้องเรียนการจัดส่ง"
             />
             <div className="flex items-center justify-between">
-              <span className="text-xs text-neutral-500">{body.length}/2000</span>
+              <span className="text-xs text-muted-foreground">{body.length}/2000</span>
               <Button type="submit" disabled={!body.trim() || addNote.isPending}>
                 {addNote.isPending ? "กำลังบันทึก…" : "เพิ่มโน้ต"}
               </Button>
             </div>
           </form>
         ) : (
-          <p className="text-sm text-neutral-500">บัญชีของคุณไม่มีสิทธิ์เพิ่มโน้ต</p>
+          <p className="text-sm text-muted-foreground">บัญชีของคุณไม่มีสิทธิ์เพิ่มโน้ต</p>
         )}
         {addNote.error instanceof Error && (
-          <p role="alert" className="mt-2 text-xs text-red-600">{addNote.error.message}</p>
+          <p role="alert" className="mt-2 text-xs text-destructive">{addNote.error.message}</p>
         )}
 
-        <ul className="mt-4 divide-y divide-neutral-100">
-          {notes.isLoading && <li className="py-4 text-sm text-neutral-500">กำลังโหลด…</li>}
+        <ul className="mt-4 divide-y divide-border">
+          {notes.isLoading && <li className="py-4 text-sm text-muted-foreground">กำลังโหลด…</li>}
           {!notes.isLoading && (notes.data?.data.length ?? 0) === 0 && (
-            <li className="py-4 text-sm text-neutral-500">ยังไม่มีโน้ต</li>
+            <li className="py-4 text-sm text-muted-foreground">ยังไม่มีโน้ต</li>
           )}
           {notes.data?.data.map((n) => (
             <li key={n.id} className="py-3">
-              <p className="text-sm text-neutral-900 whitespace-pre-wrap">{n.body}</p>
-              <p className="mt-1 text-xs text-neutral-500">
+              <p className="text-sm text-foreground whitespace-pre-wrap">{n.body}</p>
+              <p className="mt-1 text-xs text-muted-foreground">
                 {n.createdByEmail || `ผู้ใช้ #${n.createdBy}`} · {formatThaiDateTime(n.createdAt)}
               </p>
             </li>
@@ -151,7 +151,7 @@ export function MemberNotesTab({
             <Button variant="outline" size="sm" disabled={page <= 1} onClick={() => setPage((p) => p - 1)}>
               ก่อนหน้า
             </Button>
-            <span className="text-xs text-neutral-500">หน้า {page} / {totalPages}</span>
+            <span className="text-xs text-muted-foreground">หน้า {page} / {totalPages}</span>
             <Button variant="outline" size="sm" disabled={page >= totalPages} onClick={() => setPage((p) => p + 1)}>
               ถัดไป
             </Button>

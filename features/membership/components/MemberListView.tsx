@@ -32,7 +32,7 @@ export function MemberListView() {
                 {exportMembers.isPending ? "กำลังส่งออก…" : "ส่งออก Excel"}
               </Button>
               {exportMembers.error instanceof Error && (
-                <p role="alert" className="text-xs text-red-600">
+                <p role="alert" className="text-xs text-destructive">
                   {exportMembers.error.message}
                 </p>
               )}

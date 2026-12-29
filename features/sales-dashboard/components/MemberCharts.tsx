@@ -5,16 +5,20 @@ import { formatNumber } from "../lib/dashboard";
 
 /**
  * Charts for the members tab. Plain divs (the project has no chart library).
- * Colours: validated categorical slots (blue, orange, aqua, yellow) on the
- * white surface; orange/aqua/yellow sit under 3:1, so every part also carries
- * a visible label and a legend (identity is never colour alone). One hue is
- * used for magnitude charts. Values are text tokens, never the series colour.
+ * Colours: the blue chart tokens from globals.css. The series differ in
+ * lightness, and every part also has a legend entry with its value (identity is
+ * never colour alone). One hue is used for magnitude charts.
  */
-export const MEMBER_SERIES = ["#2a78d6", "#eb6834", "#1baf7a", "#eda100"] as const;
+export const MEMBER_SERIES = [
+  { fill: "hsl(var(--chart-1))", text: "hsl(var(--primary-foreground))" },
+  { fill: "hsl(var(--chart-2))", text: "hsl(var(--foreground))" },
+  { fill: "hsl(var(--chart-3))", text: "hsl(var(--primary-foreground))" },
+  { fill: "hsl(var(--chart-4))", text: "hsl(var(--foreground))" },
+] as const;
 /** Magnitude (age, rewards, months): one hue. */
-export const MEMBER_MAGNITUDE = "#2a78d6";
+export const MEMBER_MAGNITUDE = "hsl(var(--chart-1))";
 /** "Not given" (no gender / no birth date): neutral, not a series hue. */
-export const MEMBER_UNKNOWN = "#a1a1aa";
+export const MEMBER_UNKNOWN = "hsl(var(--chart-unknown))";
 
 interface Tip {
   x: number;
@@ -63,7 +67,7 @@ export function SegmentedBar({ parts, unit }: { parts: Part[]; unit: string }) {
   const { bind, node } = useTip();
   const total = parts.reduce((s, p) => s + p.value, 0);
   let slot = 0;
-  const colored = parts.map((p) => ({ ...p, color: p.unknown ? MEMBER_UNKNOWN : MEMBER_SERIES[slot++ % MEMBER_SERIES.length] }));
+  const colored = parts.map((p) => ({ ...p, ...(p.unknown ? { fill: MEMBER_UNKNOWN, text: "hsl(var(--foreground))" } : MEMBER_SERIES[slot++ % MEMBER_SERIES.length]) }));
   return (
     <div className="mc-chart">
       <div className="mc-seg" role="img" aria-label={colored.map((p) => `${p.label} ${p.share.toFixed(1)}%`).join(", ")}>
@@ -73,17 +77,17 @@ export function SegmentedBar({ parts, unit }: { parts: Part[]; unit: string }) {
             <div
               key={p.key}
               className="mc-seg-part"
-              style={{ flexGrow: total > 0 ? p.value / total : 0, background: p.color }}
+              style={{ flexGrow: total > 0 ? p.value / total : 0, background: p.fill }}
               {...bind(p.label, `${formatNumber(p.value)} ${unit} · ${p.share.toFixed(1)}%`)}
             >
-              {p.share >= 12 && <span className="mc-seg-label">{Math.round(p.share)}%</span>}
+              {p.share >= 12 && <span className="mc-seg-label" style={{ color: p.text }}>{Math.round(p.share)}%</span>}
             </div>
           ))}
       </div>
       <ul className="mc-legend">
         {colored.map((p) => (
           <li key={p.key}>
-            <span className="mc-swatch" style={{ background: p.color }} aria-hidden />
+            <span className="mc-swatch" style={{ background: p.fill }} aria-hidden />
             <span className="mc-legend-name">{p.label}</span>
             <span className="mc-legend-value">
               {formatNumber(p.value)} {unit} · {p.share.toFixed(1)}%

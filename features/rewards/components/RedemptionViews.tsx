@@ -71,7 +71,7 @@ export function RedemptionActions({ rd }: { rd: Redemption }) {
         </Button>
       )}
       {!dialog && transition.error && (
-        <span role="alert" className="self-center text-xs text-red-600">
+        <span role="alert" className="self-center text-xs text-destructive">
           {transition.error.message}
         </span>
       )}
@@ -107,12 +107,12 @@ export function RedemptionActions({ rd }: { rd: Redemption }) {
           <Textarea id="rd-text" rows={3} value={text} onChange={(e) => setText(e.target.value)} />
         )}
         {dialog === "ship" && (
-          <p className="mt-3 text-xs text-neutral-600">
+          <p className="mt-3 text-xs text-foreground/70">
             ส่งถึง {rd.shipName} {rd.shipPhone} · {rd.shipAddress} {rd.shipProvince} {rd.shipPostcode}
           </p>
         )}
         {transition.error && (
-          <p role="alert" className="mt-3 text-sm text-red-600">
+          <p role="alert" className="mt-3 text-sm text-destructive">
             {transition.error.message}
           </p>
         )}
@@ -203,7 +203,7 @@ function RedemptionSearchPanel({ filters, onApply }: { filters: RedemptionFilter
           />
         </div>
         {dateError && (
-          <p role="alert" className={`${SEARCH_FORM_FULL_ROW} text-xs text-red-600`}>
+          <p role="alert" className={`${SEARCH_FORM_FULL_ROW} text-xs text-destructive`}>
             {dateError}
           </p>
         )}

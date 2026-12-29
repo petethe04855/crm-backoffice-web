@@ -15,7 +15,17 @@ import {
 } from "lucide-react";
 import { PERMISSIONS } from "@/features/auth/types/auth";
 
+export type NavSectionKey = "overview" | "marketing" | "settings";
+
+/** Menu groups, in display order. A group with no visible item is not drawn. */
+export const NAV_SECTIONS: { key: NavSectionKey; title: string }[] = [
+  { key: "overview", title: "ภาพรวม" },
+  { key: "marketing", title: "สมาชิกและการตลาด" },
+  { key: "settings", title: "ตั้งค่าระบบ" },
+];
+
 export interface NavItem {
+  section: NavSectionKey;
   href: string;
   label: string;
   icon: LucideIcon;
@@ -29,33 +39,37 @@ export interface NavItem {
  */
 export const NAV_ITEMS: NavItem[] = [
   {
+    section: "overview",
     href: "/sales-dashboard",
     label: "ยอดขาย",
     icon: BarChart3,
     permission: PERMISSIONS.salesDashboardView,
   },
-  { href: "/members", label: "สมาชิก", icon: Users, permission: PERMISSIONS.membersView },
-  // { href: "/members/data-requests", label: "คำขอลบบัญชี", icon: UserX, permission: PERMISSIONS.membersManage },
-  { href: "/promotions", label: "โปรโมชั่น", icon: Megaphone, permission: PERMISSIONS.promotionsView },
-  { href: "/rewards", label: "ของรางวัล", icon: Gift, permission: PERMISSIONS.rewardsView },
-  { href: "/redemptions", label: "การแลกรางวัล", icon: Truck, permission: PERMISSIONS.redemptionsFulfill },
-  // { href: "/coupons", label: "คูปอง", icon: Ticket, permission: PERMISSIONS.couponsView },
-  // { href: "/coupons/redeem", label: "กดใช้คูปอง", icon: ScanLine, permission: PERMISSIONS.couponsUse },
-  { href: "/product-codes", label: "รหัสสินค้า", icon: KeyRound, permission: PERMISSIONS.productCodesManage },
+  { section: "marketing", href: "/members", label: "สมาชิก", icon: Users, permission: PERMISSIONS.membersView },
+  // { section: "marketing", href: "/members/data-requests", label: "คำขอลบบัญชี", icon: UserX, permission: PERMISSIONS.membersManage },
+  { section: "marketing", href: "/promotions", label: "โปรโมชั่น", icon: Megaphone, permission: PERMISSIONS.promotionsView },
+  { section: "marketing", href: "/rewards", label: "ของรางวัล", icon: Gift, permission: PERMISSIONS.rewardsView },
+  { section: "marketing", href: "/redemptions", label: "การแลกรางวัล", icon: Truck, permission: PERMISSIONS.redemptionsFulfill },
+  // { section: "marketing", href: "/coupons", label: "คูปอง", icon: Ticket, permission: PERMISSIONS.couponsView },
+  // { section: "marketing", href: "/coupons/redeem", label: "กดใช้คูปอง", icon: ScanLine, permission: PERMISSIONS.couponsUse },
+  { section: "marketing", href: "/product-codes", label: "รหัสสินค้า", icon: KeyRound, permission: PERMISSIONS.productCodesManage },
   
   {
+    section: "settings",
     href: "/settings/points",
     label: "ตั้งค่าแต้ม",
     icon: SlidersHorizontal,
     permission: PERMISSIONS.settingsView,
   },
   {
+    section: "settings",
     href: "/settings/consents",
     label: "เอกสารความยินยอม",
     icon: FileCheck2,
     permission: PERMISSIONS.consentsManage,
   },
   {
+    section: "settings",
     href: "/settings/staff-roles",
     label: "ผู้ใช้ CRM",
     icon: ShieldCheck,

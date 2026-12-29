@@ -41,11 +41,11 @@ export function EarnRulesTab({ canManage }: { canManage: boolean }) {
   };
 
   return (
-    <section className="rounded-xl border border-neutral-200 bg-white shadow-sm">
-      <div className="flex items-center justify-between border-b border-neutral-100 px-5 py-3.5">
+    <section className="rounded-xl border border-border bg-card shadow-sm">
+      <div className="flex items-center justify-between border-b border-border px-5 py-3.5">
         <div>
           <h2 className="text-sm font-semibold">กติกาการได้แต้ม</h2>
-          <p className="text-xs text-neutral-500">แต้มต่อรหัสกำหนดที่ล็อตรหัสสินค้า ส่วนนี้กำหนดตัวคูณและแต้มพิเศษ</p>
+          <p className="text-xs text-muted-foreground">แต้มต่อรหัสกำหนดที่ล็อตรหัสสินค้า ส่วนนี้กำหนดตัวคูณและแต้มพิเศษ</p>
         </div>
         {canManage && (
           <Button onClick={() => openEditor(null)}>
@@ -63,25 +63,25 @@ export function EarnRulesTab({ canManage }: { canManage: boolean }) {
       {rules.data && rules.data.length > 0 && (
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
-            <thead className="bg-neutral-50 text-left text-xs text-neutral-500">
+            <thead className="bg-secondary text-left text-xs text-foreground/70">
               <tr>
-                <th className="px-5 py-2 font-medium">ประเภท</th>
-                <th className="px-5 py-2 font-medium">รายละเอียด</th>
-                <th className="px-5 py-2 font-medium">ช่วงเวลา</th>
-                <th className="px-5 py-2 font-medium">ลำดับ</th>
-                <th className="px-5 py-2 font-medium">สถานะ</th>
+                <th className="whitespace-nowrap px-5 py-3 font-semibold">ประเภท</th>
+                <th className="whitespace-nowrap px-5 py-3 font-semibold">รายละเอียด</th>
+                <th className="whitespace-nowrap px-5 py-3 font-semibold">ช่วงเวลา</th>
+                <th className="whitespace-nowrap px-5 py-3 font-semibold">ลำดับ</th>
+                <th className="whitespace-nowrap px-5 py-3 font-semibold">สถานะ</th>
                 {canManage && <th className="px-5 py-2" />}
               </tr>
             </thead>
-            <tbody className="divide-y divide-neutral-100">
+            <tbody className="divide-y divide-border">
               {rules.data.map((r) => (
                 <tr key={r.id}>
-                  <td className="px-5 py-2.5">{EARN_RULE_TYPE_LABEL[r.type]}</td>
-                  <td className="px-5 py-2.5">{detail(r)}</td>
-                  <td className="px-5 py-2.5 text-neutral-600">{period(r)}</td>
-                  <td className="px-5 py-2.5">{r.priority}</td>
-                  <td className="px-5 py-2.5">
-                    <Badge variant={r.isActive ? "default" : "subtle"}>{r.isActive ? "เปิด" : "ปิด"}</Badge>
+                  <td className="whitespace-nowrap px-5 py-3">{EARN_RULE_TYPE_LABEL[r.type]}</td>
+                  <td className="whitespace-nowrap px-5 py-3">{detail(r)}</td>
+                  <td className="px-5 py-2.5 text-foreground/70">{period(r)}</td>
+                  <td className="whitespace-nowrap px-5 py-3">{r.priority}</td>
+                  <td className="whitespace-nowrap px-5 py-3">
+                    <Badge variant={r.isActive ? "success" : "subtle"}>{r.isActive ? "เปิด" : "ปิด"}</Badge>
                   </td>
                   {canManage && (
                     <td className="px-5 py-2.5 text-right">

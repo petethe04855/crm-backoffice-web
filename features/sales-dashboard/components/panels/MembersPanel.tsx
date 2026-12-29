@@ -1,16 +1,20 @@
 "use client";
 
+import { Gift, UserCheck, UserPlus, Users, type LucideIcon } from "lucide-react";
 import { formatNumber } from "../../lib/dashboard";
 import { formatThaiDateText, formatThaiMonthText } from "@/lib/thaiDate";
 import { useMemberReport } from "../../hooks/useSalesDashboard";
 import type { SalesFilters } from "../../types/salesDashboard";
 import { Columns, RankedBars, SegmentedBar } from "../MemberCharts";
 
-function Card({ title, value, sub }: { title: string; value: string; sub?: string }) {
+function Card({ title, value, sub, icon: Icon }: { title: string; value: string; sub?: string; icon: LucideIcon }) {
   return (
     <div className="kpi-card">
       <div className="kpi-header">
         <span className="kpi-title">{title}</span>
+        <span className="kpi-icon" aria-hidden="true">
+          <Icon size={18} />
+        </span>
       </div>
       <div className="kpi-value">{value}</div>
       {sub && <div className="kpi-sub">{sub}</div>}
@@ -48,14 +52,14 @@ export function MembersPanel({ filters }: { filters: SalesFilters }) {
 
   if (report.isError) {
     return (
-      <div className="rounded-xl border border-red-200 bg-red-50 p-5 text-sm text-red-700">
+      <div className="rounded-xl border border-danger-foreground/20 bg-danger p-5 text-sm text-danger-foreground">
         {(report.error as Error).message}
       </div>
     );
   }
   if (!report.data) {
     return (
-      <div className="rounded-xl border border-neutral-200 bg-white p-10 text-center text-sm text-neutral-500">
+      <div className="rounded-xl border border-border bg-card p-10 text-center text-sm text-muted-foreground">
         กำลังโหลดข้อมูลสมาชิก…
       </div>
     );
@@ -68,20 +72,22 @@ export function MembersPanel({ filters }: { filters: SalesFilters }) {
   const genderTotal = genders.reduce((sum, g) => sum + g.members, 0);
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
         <div className="kpi-grid">
           <Card
+            icon={UserPlus}
             title="สมัครใหม่ในช่วงนี้"
             value={formatNumber(r.newMembers)}
             sub={`${formatThaiDateText(r.dateFrom)} – ${formatThaiDateText(r.dateTo)}`}
           />
-          <Card title="สมาชิกทั้งหมด" value={formatNumber(r.totalMembers)} sub="ณ ตอนนี้" />
+          <Card icon={Users} title="สมาชิกทั้งหมด" value={formatNumber(r.totalMembers)} sub="ณ ตอนนี้" />
           <Card
+            icon={Gift}
             title="แลกของรางวัล"
             value={`${formatNumber(r.redemptions ?? 0)} ครั้ง`}
             sub={`จากสมาชิก ${formatNumber(r.redemptionMembers ?? 0)} คน · ไม่นับที่ยกเลิก`}
           />
-          <Card title="สมาชิกที่ใช้งาน" value={formatNumber(r.activeMembers)} sub="เปิด LINE OA ในช่วงนี้" />
+          <Card icon={UserCheck} title="สมาชิกที่ใช้งาน" value={formatNumber(r.activeMembers)} sub="เปิด LINE OA ในช่วงนี้" />
         </div>
 
         <div className="sd-members-split">
@@ -127,6 +133,7 @@ export function MembersPanel({ filters }: { filters: SalesFilters }) {
           </div>
         </div>
 
+        <div className="sd-members-split">
         <div className="section-card">
           <div className="section-title-wrap">
             <h3 className="chart-title">ของรางวัลที่สมาชิกแลก</h3>
@@ -148,7 +155,7 @@ export function MembersPanel({ filters }: { filters: SalesFilters }) {
             <details className="mc-table-toggle">
               <summary>ดูเป็นตาราง</summary>
             <div className="table-responsive">
-              <table>
+              <table className="mc-table">
                 <thead>
                   <tr>
                     <th>ของรางวัล</th>
@@ -176,10 +183,9 @@ export function MembersPanel({ filters }: { filters: SalesFilters }) {
           )}
         </div>
 
-
         <div className="section-card">
           <div className="section-title-wrap">
-            <h3 className="chart-title">ของรางวัลที่แรก</h3>
+            <h3 className="chart-title">ของรางวัลแรกที่แลก</h3>
             <p>ของรางวัลแรกที่สมาชิกแต่ละคนแลกในช่วงที่เลือก · นับคนละ 1 ครั้ง ไม่นับรายการที่ยกเลิก</p>
           </div>
           {firstRewards.length === 0 ? (
@@ -198,7 +204,7 @@ export function MembersPanel({ filters }: { filters: SalesFilters }) {
               <details className="mc-table-toggle">
                 <summary>ดูเป็นตาราง</summary>
                 <div className="table-responsive">
-                  <table>
+                  <table className="mc-table">
                     <thead>
                       <tr>
                         <th>ของรางวัล</th>
@@ -221,6 +227,7 @@ export function MembersPanel({ filters }: { filters: SalesFilters }) {
             </>
           )}
         </div>
+        </div>
 
         <div className="section-card">
           <div className="section-title-wrap">
@@ -238,7 +245,7 @@ export function MembersPanel({ filters }: { filters: SalesFilters }) {
           />
           <div style={{ marginTop: 16 }} />
           <div className="table-responsive">
-            <table>
+            <table className="mc-table">
               <thead>
                 <tr>
                   <th>เดือน</th>

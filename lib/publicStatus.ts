@@ -6,7 +6,7 @@ export const PUBLIC_STATUS_LABEL: Record<PublicStatus, string> = {
   unpublic: "unpublic",
 };
 
-export const PUBLIC_STATUS_VARIANT: Record<PublicStatus, "default" | "subtle"> = {
-  public: "default",
+export const PUBLIC_STATUS_VARIANT: Record<PublicStatus, "success" | "subtle"> = {
+  public: "success",
   unpublic: "subtle",
 };

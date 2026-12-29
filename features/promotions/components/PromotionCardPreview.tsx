@@ -34,22 +34,22 @@ export function PromotionCardPreview({ values }: { values: PromotionCardPreviewI
         <h3 className="text-sm font-semibold">ตัวอย่างการ์ดใน LINE</h3>
       </div>
 
-      <div className="w-[375px] max-w-full overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-sm">
-        <div className="flex aspect-[16/9] items-center justify-center bg-neutral-100">
+      <div className="w-[375px] max-w-full overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
+        <div className="flex aspect-[16/9] items-center justify-center bg-secondary">
           {values.imageUrl ? (
             // eslint-disable-next-line @next/next/no-img-element -- uploaded files live on the API host
             <img src={mediaUrl(values.imageUrl)} alt={title} className="h-full w-full object-cover" />
           ) : (
-            <div className="flex flex-col items-center gap-1 text-neutral-400">
+            <div className="flex flex-col items-center gap-1 text-muted-foreground">
               <ImagePlus className="h-6 w-6" aria-hidden="true" />
               <span className="text-xs">ยังไม่มีรูป</span>
             </div>
           )}
         </div>
         <div className="space-y-2 p-4">
-          <p className="text-base font-semibold leading-snug text-neutral-900">{title}</p>
+          <p className="text-base font-semibold leading-snug text-foreground">{title}</p>
           {values.description.trim() && (
-            <p className="line-clamp-3 whitespace-pre-line text-sm text-neutral-600">
+            <p className="line-clamp-3 whitespace-pre-line text-sm text-foreground/70">
               {values.description.trim()}
             </p>
           )}
@@ -59,7 +59,7 @@ export function PromotionCardPreview({ values }: { values: PromotionCardPreviewI
             </span>
           )}
           {values.ctaType !== "none" && (
-            <p className="text-[11px] text-neutral-400">{CTA_TYPE_LABEL[values.ctaType]}</p>
+            <p className="text-[11px] text-muted-foreground">{CTA_TYPE_LABEL[values.ctaType]}</p>
           )}
         </div>
       </div>

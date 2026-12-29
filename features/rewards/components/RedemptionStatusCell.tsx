@@ -95,7 +95,7 @@ export function RedemptionStatusCell({
         )}
       </div>
       {!dialog && transition.error && (
-        <span role="alert" className="max-w-[200px] whitespace-normal text-[10px] text-red-600">
+        <span role="alert" className="max-w-[200px] whitespace-normal text-[10px] text-destructive">
           {transition.error.message}
         </span>
       )}
@@ -151,13 +151,13 @@ export function RedemptionStatusCell({
           />
         )}
         {dialog === "ship" && (
-          <p className="mt-3 text-xs text-neutral-600">
+          <p className="mt-3 text-xs text-foreground/70">
             ส่งถึง {rd.shipName} {rd.shipPhone} · {rd.shipAddress} {rd.shipProvince}{" "}
             {rd.shipPostcode}
           </p>
         )}
         {transition.error && (
-          <p role="alert" className="mt-3 text-sm text-red-600">
+          <p role="alert" className="mt-3 text-sm text-destructive">
             {transition.error.message}
           </p>
         )}

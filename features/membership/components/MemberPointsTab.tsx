@@ -18,7 +18,7 @@ const columns: Column<PointLedgerEntry>[] = [
     key: "points",
     label: "แต้ม",
     render: (e) => (
-      <span className={e.points >= 0 ? "text-green-700 font-medium" : "text-red-600 font-medium"}>
+      <span className={e.points >= 0 ? "text-success-foreground font-medium" : "text-destructive font-medium"}>
         {e.points > 0 ? "+" : ""}
         {e.points.toLocaleString("th-TH")}
       </span>
@@ -47,11 +47,11 @@ export function MemberPointsTab({
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-col gap-3 rounded-xl border border-neutral-200 bg-white p-5 shadow-sm sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-3 rounded-xl border border-border bg-card p-5 shadow-sm sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <p className="text-xs text-neutral-500">แต้มคงเหลือ</p>
-          <p className="text-2xl font-semibold text-neutral-900">{balance.toLocaleString("th-TH")}</p>
-          <p className="mt-1 text-xs text-neutral-500">แต้มหมดอายุ (FIFO) จะแสดงในส่วนกติกาแต้ม</p>
+          <p className="text-xs text-muted-foreground">แต้มคงเหลือ</p>
+          <p className="text-2xl font-semibold text-foreground">{balance.toLocaleString("th-TH")}</p>
+          <p className="mt-1 text-xs text-muted-foreground">แต้มหมดอายุ (FIFO) จะแสดงในส่วนกติกาแต้ม</p>
         </div>
         <div className="flex items-center gap-2">
           <Select

@@ -29,7 +29,7 @@ function RevealCell({
       <button
         type="button"
         onClick={onToggle}
-        className="rounded p-1 text-neutral-400 transition-colors hover:bg-neutral-100 hover:text-neutral-700"
+        className="min-h-0 rounded p-1 text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground/80"
         aria-label={revealed ? `ซ่อน${label}` : `แสดง${label}`}
         title={revealed ? `ซ่อน${label}` : `แสดง${label}`}
       >
@@ -71,48 +71,52 @@ export function MemberTable({
     () => [
       {
         key: "memberCode",
-        label: "รหัสสมาชิก",
+        label: "สมาชิก",
         render: (m) => (
-          <Link href={`/members/${m.id}`} className="font-mono font-medium text-neutral-900 hover:underline">
-            {m.memberCode}
+          <Link href={`/members/${m.id}`} className="group block">
+            <span className="block font-semibold text-foreground group-hover:underline">
+              {m.firstName} {m.lastName}
+            </span>
+            <span className="block text-xs text-primary-soft-foreground">{m.memberCode}</span>
           </Link>
         ),
       },
-      { key: "firstName", label: "ชื่อ-นามสกุล", render: (m) => `${m.firstName} ${m.lastName}` },
       {
         key: "email",
-        label: "อีเมล",
-        render: (m) =>
-          m.email ? (
-            <RevealCell
-              value={m.email}
-              masked={maskEmail(m.email)}
-              revealed={!!revealedKeys[`${m.id}:email`]}
-              onToggle={() => toggle(`${m.id}:email`)}
-              label="อีเมล"
-            />
-          ) : (
-            "—"
-          ),
-      },
-      {
-        key: "phone",
-        label: "เบอร์โทร",
-        render: (m) =>
-          m.phone ? (
-            <RevealCell
-              value={m.phone}
-              masked={maskPhone(m.phone)}
-              revealed={!!revealedKeys[`${m.id}:phone`]}
-              onToggle={() => toggle(`${m.id}:phone`)}
-              label="เบอร์โทร"
-            />
-          ) : (
-            "—"
-          ),
+        label: "ติดต่อ",
+        render: (m) => (
+          <div>
+            <div>
+              {m.email ? (
+                <RevealCell
+                  value={m.email}
+                  masked={maskEmail(m.email)}
+                  revealed={!!revealedKeys[`${m.id}:email`]}
+                  onToggle={() => toggle(`${m.id}:email`)}
+                  label="อีเมล"
+                />
+              ) : (
+                "—"
+              )}
+            </div>
+            <div className="text-[13px] text-muted-foreground">
+              {m.phone ? (
+                <RevealCell
+                  value={m.phone}
+                  masked={maskPhone(m.phone)}
+                  revealed={!!revealedKeys[`${m.id}:phone`]}
+                  onToggle={() => toggle(`${m.id}:phone`)}
+                  label="เบอร์โทร"
+                />
+              ) : (
+                "—"
+              )}
+            </div>
+          </div>
+        ),
       },
       { key: "tierName", label: "ระดับ" },
-      { key: "pointBalance", label: "แต้ม", render: (m) => m.pointBalance.toLocaleString("th-TH") },
+      { key: "pointBalance", label: "แต้ม", numeric: true, render: (m) => <span className="font-semibold">{m.pointBalance.toLocaleString("th-TH")}</span> },
       { key: "lifetimeSpend", label: "ยอดซื้อสะสม", money: true },
       { key: "status", label: "สถานะ", render: (m) => <MemberStatusBadge status={m.status} /> },
       {

@@ -19,9 +19,9 @@ import { REDEEM_STATUS_OPTIONS, type AdjustPolicy, type ExpiryPolicy, type Redee
 
 function Card({ title, description, children }: { title: string; description: string; children: ReactNode }) {
   return (
-    <section className="rounded-xl border border-neutral-200 bg-white p-5 shadow-sm">
+    <section className="rounded-xl border border-border bg-card p-5 shadow-sm">
       <h2 className="text-sm font-semibold">{title}</h2>
-      <p className="mb-4 text-xs text-neutral-500">{description}</p>
+      <p className="mb-4 text-xs text-muted-foreground">{description}</p>
       {children}
     </section>
   );
@@ -46,24 +46,24 @@ function NumberField({
     <div className="space-y-1.5">
       <Label htmlFor={id}>{label}</Label>
       <Input id={id} inputMode="numeric" value={value} disabled={disabled} onChange={(e) => onChange(e.target.value)} />
-      {hint && <p className="text-xs text-neutral-500">{hint}</p>}
+      {hint && <p className="text-xs text-muted-foreground">{hint}</p>}
     </div>
   );
 }
 
 function SaveRow({ pending, error, saved, canManage }: { pending: boolean; error: string | null; saved: boolean; canManage: boolean }) {
-  if (!canManage) return <p className="text-xs text-neutral-500">เฉพาะเจ้าของระบบ (owner) แก้ไขได้</p>;
+  if (!canManage) return <p className="text-xs text-muted-foreground">เฉพาะเจ้าของระบบ (owner) แก้ไขได้</p>;
   return (
     <div className="flex items-center gap-3">
       <Button type="submit" disabled={pending}>
         {pending ? "กำลังบันทึก…" : "บันทึก"}
       </Button>
       {error && (
-        <p role="alert" className="text-sm text-red-600">
+        <p role="alert" className="text-sm text-destructive">
           {error}
         </p>
       )}
-      {saved && !error && <p className="text-sm text-green-700">บันทึกแล้ว</p>}
+      {saved && !error && <p className="text-sm text-success-foreground">บันทึกแล้ว</p>}
     </div>
   );
 }

@@ -88,7 +88,7 @@ export function StaffRolesView() {
                 {grant.isPending ? "กำลังบันทึก…" : "ให้สิทธิ์ admin"}
               </Button>
               {error && (
-                <p role="alert" className="col-span-full text-xs text-red-600">
+                <p role="alert" className="col-span-full text-xs text-destructive">
                   {error}
                 </p>
               )}
@@ -104,9 +104,9 @@ export function StaffRolesView() {
               onRetry={() => roles.refetch()}
             />
           ) : (
-            <section className="rounded-xl border border-neutral-200 bg-white shadow-sm overflow-x-auto">
+            <section className="rounded-xl border border-border bg-card shadow-sm overflow-x-auto">
               <table className="w-full text-sm">
-                <thead className="bg-neutral-50 border-b border-neutral-200 text-xs text-neutral-600">
+                <thead className="bg-secondary border-b border-border text-xs text-foreground/70">
                   <tr>
                     <th className="px-5 py-3 whitespace-nowrap text-left">
                       รหัสผู้ใช้ ERP
@@ -125,7 +125,7 @@ export function StaffRolesView() {
                     </th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-neutral-100">
+                <tbody className="divide-y divide-border">
                   {(roles.data ?? []).map((r) => (
                     <tr key={r.erpUserId}>
                       <td className="px-5 py-3 whitespace-nowrap font-mono">
@@ -160,7 +160,7 @@ export function StaffRolesView() {
                 </tbody>
               </table>
               {roles.data?.length === 0 && (
-                <p className="py-12 text-center text-sm text-neutral-500">
+                <p className="py-12 text-center text-sm text-muted-foreground">
                   ยังไม่มีผู้ใช้ที่ได้สิทธิ์ admin ของ CRM
                 </p>
               )}

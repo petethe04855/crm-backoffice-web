@@ -156,7 +156,7 @@ export function BatchForm({
             onChange={(e) => set("isTest", e.target.checked)}
           />
           ล็อตทดสอบ
-          <span className="text-xs text-neutral-500">
+          <span className="text-xs text-muted-foreground">
             (ไม่ต้องระบุล็อตสินค้า)
           </span>
         </label>
@@ -174,13 +174,13 @@ export function BatchForm({
       </div>
 
       {message && (
-        <p role="alert" className="sm:col-span-2 text-xs text-red-600">
+        <p role="alert" className="sm:col-span-2 text-xs text-destructive">
           {message}
         </p>
       )}
 
       {!readOnly && (
-        <div className="sm:col-span-2 flex flex-wrap justify-end gap-2 border-t border-neutral-100 pt-4">
+        <div className="sm:col-span-2 flex flex-wrap justify-end gap-2 border-t border-border pt-4">
           <Link
             href={cancelHref}
             className={buttonVariants({ variant: "outline" })}

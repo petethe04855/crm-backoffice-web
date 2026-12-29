@@ -166,17 +166,17 @@ export const REDEMPTION_STATUS_LABEL: Record<RedemptionStatus, string> = {
   cancelled: "ยกเลิก",
 };
 
-export const STATUS_VARIANT: Record<RewardStatus | RedemptionStatus, "default" | "secondary" | "outline" | "subtle" | "destructive"> = {
+export const STATUS_VARIANT: Record<RewardStatus | RedemptionStatus, "success" | "warning" | "danger" | "info" | "subtle"> = {
   draft: "subtle",
-  active: "default",
-  inactive: "secondary",
-  archived: "outline",
-  pending: "secondary",
-  approved: "default",
-  packing: "default",
-  shipped: "outline",
-  delivered: "subtle",
-  cancelled: "destructive",
+  active: "success",
+  inactive: "warning",
+  archived: "subtle",
+  pending: "warning",
+  approved: "info",
+  packing: "info",
+  shipped: "info",
+  delivered: "success",
+  cancelled: "danger",
 };
 
 /** Next step a staff member can take from each status (the API re-checks). */

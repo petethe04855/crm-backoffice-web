@@ -14,10 +14,10 @@ import { formatThaiDateTime } from "@/lib/utils";
 import { dataRequestsApi, type DataRequest, type DataRequestStatus } from "../api/dataRequestsApi";
 
 const STATUS_LABEL: Record<DataRequestStatus, string> = { pending: "รอดำเนินการ", completed: "ลบแล้ว", rejected: "ปฏิเสธ" };
-const STATUS_VARIANT: Record<DataRequestStatus, "default" | "subtle" | "destructive"> = {
-  pending: "default",
+const STATUS_VARIANT: Record<DataRequestStatus, "success" | "warning" | "danger" | "info" | "subtle"> = {
+  pending: "warning",
   completed: "subtle",
-  rejected: "destructive",
+  rejected: "danger",
 };
 
 /** PDPA account deletion requests from the LINE OA (oldest first). */
@@ -61,7 +61,7 @@ export function DataRequestsView() {
         </Select>
       </div>
       {error && (
-        <p role="alert" className="mb-3 rounded-lg border border-red-200 bg-red-50 px-4 py-2 text-sm text-red-700">
+        <p role="alert" className="mb-3 rounded-lg border border-danger-foreground/20 bg-danger px-4 py-2 text-sm text-danger-foreground">
           {error.message}
         </p>
       )}
@@ -70,9 +70,9 @@ export function DataRequestsView() {
       ) : list.isError ? (
         <ErrorState message={list.error.message} onRetry={() => list.refetch()} />
       ) : (
-        <section className="overflow-x-auto rounded-xl border border-neutral-200 bg-white shadow-sm">
+        <section className="overflow-x-auto rounded-xl border border-border bg-card shadow-sm">
           <table className="w-full text-sm">
-            <thead className="border-b border-neutral-200 bg-neutral-50 text-xs text-neutral-600">
+            <thead className="border-b border-border bg-secondary text-xs text-foreground/70">
               <tr>
                 <th className="px-4 py-3 text-left">สมาชิก</th>
                 <th className="px-4 py-3 text-left">เหตุผล</th>
@@ -81,25 +81,25 @@ export function DataRequestsView() {
                 <th className="px-4 py-3 text-right">จัดการ</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-neutral-100">
+            <tbody className="divide-y divide-border">
               {(list.data?.data ?? []).map((r) => (
                 <tr key={r.id}>
                   <td className="px-4 py-3">
                     <Link href={`/members/${r.memberId}`} className="font-mono hover:underline">
                       {r.memberCode}
                     </Link>
-                    <p className="text-xs text-neutral-500">{r.status === "completed" ? "—" : `${r.name} · ${r.email}`}</p>
+                    <p className="text-xs text-muted-foreground">{r.status === "completed" ? "—" : `${r.name} · ${r.email}`}</p>
                   </td>
-                  <td className="px-4 py-3">{r.reason || <span className="text-neutral-400">—</span>}</td>
+                  <td className="px-4 py-3">{r.reason || <span className="text-muted-foreground">—</span>}</td>
                   <td className="whitespace-nowrap px-4 py-3">{formatThaiDateTime(r.createdAt)}</td>
                   <td className="px-4 py-3">
                     <Badge variant={STATUS_VARIANT[r.status]}>{STATUS_LABEL[r.status]}</Badge>
-                    {r.staffNote && <p className="mt-1 text-xs text-neutral-500">{r.staffNote}</p>}
+                    {r.staffNote && <p className="mt-1 text-xs text-muted-foreground">{r.staffNote}</p>}
                   </td>
                   <td className="whitespace-nowrap px-4 py-3 text-right">
                     {r.status === "pending" && (
                       <div className="flex justify-end gap-1">
-                        <Button size="sm" variant="destructive" disabled={complete.isPending} onClick={() => onComplete(r)}>
+                        <Button size="sm" variant="destructive-outline" disabled={complete.isPending} onClick={() => onComplete(r)}>
                           ลบข้อมูล
                         </Button>
                         <Button size="sm" variant="ghost" disabled={reject.isPending} onClick={() => onReject(r)}>
@@ -112,7 +112,7 @@ export function DataRequestsView() {
               ))}
             </tbody>
           </table>
-          {list.data?.data.length === 0 && <p className="py-12 text-center text-sm text-neutral-500">ไม่มีคำขอ</p>}
+          {list.data?.data.length === 0 && <p className="py-12 text-center text-sm text-muted-foreground">ไม่มีคำขอ</p>}
         </section>
       )}
       {list.data && totalPages > 1 && (

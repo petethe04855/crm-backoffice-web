@@ -35,17 +35,15 @@ export function PublicToggle({
         />
         <span
           className={cn(
-            "inline-flex items-center rounded-md border px-2 py-0.5 text-xs font-medium",
-            checked
-              ? "border-green-200 bg-green-50 text-green-800"
-              : "border-neutral-200 bg-neutral-50 text-neutral-500",
+            "text-[13px]",
+            checked ? "text-foreground" : "text-muted-foreground",
           )}
         >
           {checked ? "Public" : "Unpublic"}
         </span>
       </div>
       {error && (
-        <span className="max-w-[180px] whitespace-normal text-[10px] text-red-600">
+        <span className="max-w-[180px] whitespace-normal text-[10px] text-destructive">
           {error}
         </span>
       )}

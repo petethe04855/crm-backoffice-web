@@ -181,7 +181,7 @@ export function ThaiCalendar({
                 size="sm"
                 className={cn(
                   "min-h-0",
-                  !selected && isNow && "ring-1 ring-inset ring-neutral-400",
+                  !selected && isNow && "ring-1 ring-inset ring-primary/50",
                 )}
                 aria-pressed={selected}
                 onClick={() => {

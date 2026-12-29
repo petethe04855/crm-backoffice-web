@@ -93,7 +93,7 @@ function makeColumns(canManage: boolean): Column<Coupon>[] {
   {
     key: "name",
     label: "ชื่อ",
-    render: (c) => <span className="font-medium text-neutral-900">{c.name}</span>,
+    render: (c) => <span className="font-medium text-foreground">{c.name}</span>,
   },
   { key: "benefitType", label: "สิทธิ์", render: (c) => describeBenefit(c) },
   {

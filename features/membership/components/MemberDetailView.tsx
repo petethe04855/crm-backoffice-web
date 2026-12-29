@@ -5,15 +5,15 @@ import { useState, type ReactNode } from "react";
 import { ArrowLeft, Eye, EyeOff } from "lucide-react";
 import { ErrorState } from "@/components/common/ErrorState";
 import { Loading } from "@/components/common/Loading";
-import { PageHeader } from "@/components/layout/PageHeader";
 import { Badge } from "@/components/ui/badge";
-import { Button, buttonVariants } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import { Modal } from "@/components/ui/modal";
 import { PERMISSIONS } from "@/features/auth/types/auth";
 import { cn, formatCurrency, formatThaiDateTime } from "@/lib/utils";
 import { hasPermission, useAuthStore } from "@/stores/authStore";
+import { useBreadcrumbDetail } from "@/stores/breadcrumbStore";
 import { maskEmail, maskPhone } from "../lib/mask";
-import { useUnlinkLine, useUpdateMemberStatus } from "../hooks/useMemberManagement";
+import { useUpdateMemberStatus } from "../hooks/useMemberManagement";
 import { useMember } from "../hooks/useMembers";
 import { GENDER_LABEL, type MemberDetail } from "../types/member";
 import { MemberCouponsTab } from "@/features/coupons/components/MemberCouponsTab";
@@ -26,8 +26,18 @@ import { MemberStatusBadge } from "./MemberStatusBadge";
 function Field({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div>
-      <dt className="text-xs text-neutral-500">{label}</dt>
-      <dd className="mt-1 text-sm text-neutral-900">{children || "—"}</dd>
+      <dt className="text-xs text-muted-foreground">{label}</dt>
+      <dd className="mt-1 text-sm text-foreground">{children || "—"}</dd>
+    </div>
+  );
+}
+
+/** Headline number in the member summary card. */
+function Stat({ label, value, highlight }: { label: string; value: ReactNode; highlight?: boolean }) {
+  return (
+    <div>
+      <dt className="text-xs text-muted-foreground">{label}</dt>
+      <dd className={cn("text-xl font-bold leading-snug tabular-nums", highlight && "text-primary-soft-foreground")}>{value}</dd>
     </div>
   );
 }
@@ -35,19 +45,22 @@ function Field({ label, children }: { label: string; children: ReactNode }) {
 function Section({
   title,
   action,
+  wide,
   children,
 }: {
   title: string;
   action?: ReactNode;
+  /** Takes the full row, with its fields on one line. */
+  wide?: boolean;
   children: ReactNode;
 }) {
   return (
-    <section className="rounded-xl border border-neutral-200 bg-white p-5 shadow-sm">
-      <div className="mb-4 flex items-center justify-between gap-2">
-        <h2 className="text-sm font-semibold">{title}</h2>
+    <section className={cn("rounded-xl border border-border bg-card p-5 shadow-sm", wide && "xl:col-span-2")}>
+      <div className="mb-3 flex min-h-8 items-center justify-between gap-2">
+        <h2 className="text-base font-semibold">{title}</h2>
         {action}
       </div>
-      <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">{children}</dl>
+      <dl className={cn("grid grid-cols-1 gap-4 sm:grid-cols-2", wide && "xl:grid-cols-4")}>{children}</dl>
     </section>
   );
 }
@@ -58,14 +71,8 @@ function ProfileTab({ m }: { m: MemberDetail }) {
   const [showPersonalData, setShowPersonalData] = useState(false);
 
   return (
-    <div className="space-y-5">
-      <Section title="ข้อมูลสมาชิก">
-        <Field label="สถานะ">
-          <MemberStatusBadge status={m.status} />
-        </Field>
-        <Field label="ระดับ">{m.tier?.name}</Field>
-        <Field label="แต้มคงเหลือ">{m.pointBalance.toLocaleString("th-TH")}</Field>
-        <Field label="ยอดซื้อสะสม">{formatCurrency(m.lifetimeSpend)} บาท</Field>
+    <div className="grid grid-cols-1 items-start gap-5 xl:grid-cols-2">
+      <Section title="ข้อมูลสมาชิก" wide>
         <Field label="วันที่สมัคร">{formatThaiDateTime(m.registeredAt)}</Field>
         <Field label="ใช้งานล่าสุด">{m.lastActiveAt ? formatThaiDateTime(m.lastActiveAt) : "ยังไม่เคยเปิดใช้งาน"}</Field>
         <Field label="ลูกค้าใน ERP">{m.erpCustomerId ? `#${m.erpCustomerId}` : "ยังไม่จับคู่"}</Field>
@@ -73,7 +80,7 @@ function ProfileTab({ m }: { m: MemberDetail }) {
           {m.tags.length > 0 ? (
             <span className="flex flex-wrap gap-1">
               {m.tags.map((t) => (
-                <Badge key={t.tag} variant="secondary">
+                <Badge key={t.tag} variant="info">
                   {t.tag}
                 </Badge>
               ))}
@@ -106,7 +113,7 @@ function ProfileTab({ m }: { m: MemberDetail }) {
       >
         <Field label="อีเมล">
           {showPersonalData ? m.email : maskEmail(m.email)}
-          {m.emailVerifiedAt && <span className="ml-2 text-xs text-green-700">ยืนยันแล้ว</span>}
+          {m.emailVerifiedAt && <span className="ml-2 text-xs text-success-foreground">ยืนยันแล้ว</span>}
         </Field>
         <Field label="เบอร์โทร (ไม่ได้ยืนยัน)">
           {showPersonalData ? m.phone : maskPhone(m.phone)}
@@ -135,7 +142,7 @@ function ProfileTab({ m }: { m: MemberDetail }) {
   );
 }
 
-type Confirm = "suspend" | "activate" | "unlink" | null;
+type Confirm = "suspend" | "activate" | null;
 
 const CONFIRM_TEXT: Record<Exclude<Confirm, null>, { title: string; description: string; action: string }> = {
   suspend: {
@@ -148,46 +155,32 @@ const CONFIRM_TEXT: Record<Exclude<Confirm, null>, { title: string; description:
     description: "สมาชิกจะกลับมาใช้งาน LINE OA ได้ตามปกติ",
     action: "เปิดใช้งาน",
   },
-  unlink: {
-    title: "ปลดผูกบัญชี LINE",
-    description: "บัญชี LINE นี้จะหลุดจากสมาชิก ลูกค้าต้องเข้าสู่ระบบด้วยอีเมลแล้วผูก LINE ใหม่ แต้มและประวัติไม่หาย",
-    action: "ปลดผูก LINE",
-  },
 };
 
 function MemberActions({ m }: { m: MemberDetail }) {
   const [confirm, setConfirm] = useState<Confirm>(null);
   const status = useUpdateMemberStatus(m.id);
-  const unlink = useUnlinkLine(m.id);
-  const pending = status.isPending || unlink.isPending;
-  const error = status.error ?? unlink.error;
+  const { isPending: pending, error } = status;
 
   const close = () => {
     setConfirm(null);
     status.reset();
-    unlink.reset();
   };
   const run = () => {
-    if (confirm === "unlink") unlink.mutate(undefined, { onSuccess: close });
-    else if (confirm) status.mutate(confirm === "suspend" ? "suspended" : "active", { onSuccess: close });
+    if (confirm) status.mutate(confirm === "suspend" ? "suspended" : "active", { onSuccess: close });
   };
   const text = confirm ? CONFIRM_TEXT[confirm] : null;
 
   return (
     <>
       {m.status === "active" && (
-        <Button variant="outline" onClick={() => setConfirm("suspend")}>
+        <Button variant="destructive-outline" onClick={() => setConfirm("suspend")}>
           ระงับบัญชี
         </Button>
       )}
       {m.status === "suspended" && (
         <Button variant="outline" onClick={() => setConfirm("activate")}>
           เปิดใช้งาน
-        </Button>
-      )}
-      {m.line && (
-        <Button variant="outline" onClick={() => setConfirm("unlink")}>
-          ปลดผูก LINE
         </Button>
       )}
       <Modal
@@ -206,11 +199,11 @@ function MemberActions({ m }: { m: MemberDetail }) {
           </>
         }
       >
-        <p className="text-sm text-neutral-700">
+        <p className="text-sm text-foreground/80">
           {m.firstName} {m.lastName} ({m.memberCode})
         </p>
         {error && (
-          <p role="alert" className="mt-3 text-sm text-red-600">
+          <p role="alert" className="mt-3 text-sm text-destructive">
             {error.message}
           </p>
         )}
@@ -223,13 +216,14 @@ export function MemberDetailView({ id }: { id: number }) {
   const { data: m, isLoading, isError, error, refetch } = useMember(id);
   const session = useAuthStore((s) => s.session);
   const [tab, setTab] = useState<TabKey>("profile");
+  useBreadcrumbDetail(m ? `${m.firstName} ${m.lastName}` : null);
 
   const can = (perm: string) => hasPermission(session, perm);
   const canManage = can(PERMISSIONS.membersManage);
 
   const back = (
-    <Link href="/members" className={buttonVariants({ variant: "ghost" })}>
-      <ArrowLeft className="h-4 w-4 mr-1" />
+    <Link href="/members" className="mb-4 inline-flex items-center gap-1.5 text-[13px] text-primary-soft-foreground hover:underline">
+      <ArrowLeft className="h-4 w-4" aria-hidden="true" />
       กลับไปหน้ารายชื่อ
     </Link>
   );
@@ -262,18 +256,30 @@ export function MemberDetailView({ id }: { id: number }) {
 
   return (
     <>
-      <PageHeader
-        title={`${m.firstName} ${m.lastName}`}
-        description={m.memberCode}
-        actions={
-          <div className="flex flex-wrap items-center gap-2">
-            {back}
-            {canManage && m.status !== "deleted" && <MemberActions m={m} />}
+      {back}
+      <header className="mb-4 flex flex-wrap items-center gap-x-10 gap-y-5 rounded-xl border border-border bg-card px-6 py-5 shadow-sm">
+        <div className="min-w-0 flex-1 basis-64">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <h1 className="text-2xl font-bold leading-snug">
+              {m.firstName} {m.lastName}
+            </h1>
+            <MemberStatusBadge status={m.status} />
           </div>
-        }
-      />
+          <p className="text-sm text-muted-foreground">{m.memberCode}</p>
+        </div>
+        <dl className="flex flex-wrap gap-x-10 gap-y-4">
+          <Stat label="แต้มคงเหลือ" value={m.pointBalance.toLocaleString("th-TH")} highlight />
+          <Stat label="ยอดซื้อสะสม" value={`${formatCurrency(m.lifetimeSpend)} บาท`} />
+          <Stat label="ระดับ" value={m.tier?.name ?? "—"} />
+        </dl>
+        {canManage && m.status !== "deleted" && (
+          <div className="flex flex-wrap items-center gap-2">
+            <MemberActions m={m} />
+          </div>
+        )}
+      </header>
 
-      <div role="tablist" aria-label="ข้อมูลสมาชิก" className="mb-5 flex gap-1 overflow-x-auto border-b border-neutral-200">
+      <div role="tablist" aria-label="ข้อมูลสมาชิก" className="mb-5 flex gap-1 overflow-x-auto border-b border-border">
         {visible.map((t) => (
           <button
             key={t.key}
@@ -284,8 +290,8 @@ export function MemberDetailView({ id }: { id: number }) {
             className={cn(
               "whitespace-nowrap border-b-2 px-4 py-2 text-sm transition-colors",
               active === t.key
-                ? "border-neutral-900 font-medium text-neutral-900"
-                : "border-transparent text-neutral-500 hover:text-neutral-800",
+                ? "border-primary font-medium text-primary-soft-foreground"
+                : "border-transparent text-muted-foreground hover:text-foreground",
             )}
           >
             {t.label}

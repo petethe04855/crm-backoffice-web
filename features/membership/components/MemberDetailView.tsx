@@ -115,7 +115,7 @@ function ProfileTab({ m }: { m: MemberDetail }) {
           {showPersonalData ? m.email : maskEmail(m.email)}
           {m.emailVerifiedAt && <span className="ml-2 text-xs text-success-foreground">ยืนยันแล้ว</span>}
         </Field>
-        <Field label="เบอร์โทร (ไม่ได้ยืนยัน)">
+        <Field label="เบอร์โทร">
           {showPersonalData ? m.phone : maskPhone(m.phone)}
         </Field>
         <Field label="วันเกิด">
